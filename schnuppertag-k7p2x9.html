@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="de" data-brand="mythai">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- unlisted page: only reachable via the shared link, never linked from the site -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Schnuppertag – Deine Checkliste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Beef'n Beer fonts (self-hosted, same files as beefnbeer.de) ---------- */
+  @font-face{ font-family:'Anton'; src:url('assets/fonts/bnb/Anton-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
+  @font-face{ font-family:'Barlow'; src:url('assets/fonts/bnb/Barlow-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
+  @font-face{ font-family:'Barlow'; src:url('assets/fonts/bnb/Barlow-500.woff2') format('woff2'); font-weight:500; font-display:swap; }
+  @font-face{ font-family:'Barlow'; src:url('assets/fonts/bnb/Barlow-600.woff2') format('woff2'); font-weight:600; font-display:swap; }
+  @font-face{ font-family:'Barlow'; src:url('assets/fonts/bnb/Barlow-700.woff2') format('woff2'); font-weight:700; font-display:swap; }
+  @font-face{ font-family:'Barlow Condensed'; src:url('assets/fonts/bnb/BarlowCondensed-600.woff2') format('woff2'); font-weight:600; font-display:swap; }
+  @font-face{ font-family:'Barlow Condensed'; src:url('assets/fonts/bnb/BarlowCondensed-700.woff2') format('woff2'); font-weight:700; font-display:swap; }
+  @font-face{ font-family:'Caveat'; src:url('assets/fonts/bnb/Caveat-700.woff2') format('woff2'); font-weight:700; font-display:swap; }
+
+  /* ---------- brand tokens ---------- */
+  :root, [data-brand="mythai"]{
+    --page:#fbf1f6; --page-2:#ffffff;
+    --text:#260818; --muted:#7a5a6a; --line:rgba(122,21,73,.14);
+    --card:#ffffff; --card-2:#fbf1f6;
+    --accent:#a21a5a; --accent-2:#c04b82; --accent-soft:#f5e2eb; --on-accent:#ffffff;
+    --hero:linear-gradient(130deg,#5a1036 0%,#8e1851 45%,#a21a5a 70%,#7a1549 100%);
+    --hero-text:#ffffff; --hero-muted:rgba(255,255,255,.82);
+    --ok:#a21a5a;
+    --f-display:'Fraunces', Georgia, serif; --f-body:'Manrope', system-ui, sans-serif; --f-label:'Manrope', system-ui, sans-serif;
+    --display-weight:500; --display-case:none; --display-track:-.01em;
+    --label-track:.16em; --radius:22px; --shadow:0 2px 6px rgba(90,16,54,.06), 0 24px 44px -26px rgba(90,16,54,.35);
+  }
+  [data-brand="beefnbeer"]{
+    --page:#131415; --page-2:#0e0f10;
+    --text:#f4ebdd; --muted:#b5ab9c; --line:rgba(244,235,221,.12);
+    --card:#1b1c1e; --card-2:#26282a;
+    --accent:#fdb813; --accent-2:#ffd257; --accent-soft:rgba(253,184,19,.12); --on-accent:#131415;
+    --hero:linear-gradient(180deg,rgba(14,15,16,.35) 0%,rgba(14,15,16,.78) 70%,#131415 100%);
+    --hero-text:#f4ebdd; --hero-muted:#d7cdbd;
+    --ok:#fdb813;
+    --f-display:'Anton', Impact, sans-serif; --f-body:'Barlow', system-ui, sans-serif; --f-label:'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --display-weight:400; --display-case:uppercase; --display-track:.01em;
+    --label-track:.22em; --radius:14px; --shadow:0 2px 6px rgba(0,0,0,.25), 0 26px 46px -26px rgba(0,0,0,.75);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--page); color:var(--text); font-family:var(--f-body); font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; transition:background-color .5s ease, color .5s ease;
+  }
+  a{ color:inherit; }
+  button{ font:inherit; cursor:pointer; }
+  .wrap{ width:min(100% - 32px, 980px); margin:0 auto; }
+  .label{ font-family:var(--f-label); font-weight:700; font-size:12px; letter-spacing:var(--label-track); text-transform:uppercase; }
+
+  /* ---------- hero ---------- */
+  .hero{ position:relative; overflow:hidden; isolation:isolate; color:var(--hero-text); padding:26px 0 120px; }
+  .hero-bg{ position:absolute; inset:0; z-index:-2; transition:opacity .6s ease; }
+  .hero-bg.mt{ background:var(--hero); }
+  .hero-bg.mt::after{ content:''; position:absolute; inset:0; background:radial-gradient(60% 80% at 85% 20%, rgba(219,143,179,.45), transparent 60%); }
+  .hero-bg.bnb{ background:url('assets/photos/bnb-burger-bier.jpg') center 30%/cover no-repeat; opacity:0; }
+  .hero-bg.bnb::after{ content:''; position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(14,15,16,.88) 0%, rgba(14,15,16,.62) 45%, rgba(14,15,16,.2) 100%), var(--hero); }
+  [data-brand="beefnbeer"] .hero-bg.mt{ opacity:0; }
+  [data-brand="beefnbeer"] .hero-bg.bnb{ opacity:1; }
+
+  .topbar{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .logo{ display:flex; align-items:center; gap:10px; height:46px; }
+  .logo img{ height:44px; width:auto; display:block; }
+  .logo .bnb{ display:none; align-items:center; gap:10px; }
+  .logo .bull{ width:40px; height:40px; fill:#fdb813; }
+  .logo .bull .eye{ fill:#131415; }
+  .logo .word{ font-family:'Anton', Impact, sans-serif; font-size:28px; letter-spacing:.02em; line-height:1; color:#f4ebdd; }
+  .logo .word i{ font-style:normal; font-family:'Caveat', cursive; font-weight:700; color:#fdb813; margin:0 .08em; font-size:.92em; }
+  [data-brand="beefnbeer"] .logo img{ display:none; }
+  [data-brand="beefnbeer"] .logo .bnb{ display:flex; }
+
+  /* brand toggle */
+  .switch{ position:relative; display:inline-grid; grid-template-columns:1fr 1fr; padding:5px; border-radius:999px;
+    background:rgba(255,255,255,.16); box-shadow:inset 0 0 0 1px rgba(255,255,255,.28); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+  [data-brand="beefnbeer"] .switch{ background:rgba(19,20,21,.55); box-shadow:inset 0 0 0 1px rgba(253,184,19,.35); }
+  .switch button{ position:relative; z-index:1; border:none; background:none; color:var(--hero-text); padding:10px 20px; border-radius:999px;
+    font-family:var(--f-label); font-weight:700; font-size:13.5px; letter-spacing:.04em; white-space:nowrap; transition:color .35s ease; }
+  .switch .pill{ position:absolute; z-index:0; top:5px; bottom:5px; left:5px; width:calc(50% - 5px); border-radius:999px; background:#fff;
+    box-shadow:0 6px 16px -6px rgba(0,0,0,.35); transition:transform .45s cubic-bezier(.16,1,.3,1), background-color .4s ease; }
+  [data-brand="mythai"] .switch button[data-brand="mythai"]{ color:#a21a5a; }
+  [data-brand="beefnbeer"] .switch .pill{ transform:translateX(100%); background:#fdb813; }
+  [data-brand="beefnbeer"] .switch button[data-brand="beefnbeer"]{ color:#131415; }
+
+  .hero-grid{ display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:56px; align-items:end; }
+  .hero-copy{ margin-top:clamp(40px, 8vw, 80px); max-width:640px; }
+  .arch{ position:relative; align-self:end; margin-bottom:-10px; aspect-ratio:3/4.1; border-radius:999px 999px 26px 26px; overflow:hidden;
+    box-shadow:0 0 0 8px rgba(255,255,255,.9), 0 40px 70px -30px rgba(23,5,14,.7); transition:opacity .5s ease, transform .6s cubic-bezier(.16,1,.3,1); }
+  .arch img{ width:100%; height:100%; object-fit:cover; display:block; }
+  [data-brand="beefnbeer"] .arch{ opacity:0; transform:translateY(20px) scale(.96); pointer-events:none; }
+  @media (max-width:860px){ .hero-grid{ grid-template-columns:1fr; } .arch{ display:none; } }
+  .hero .label{ color:var(--hero-muted); display:inline-flex; align-items:center; gap:10px; }
+  .hero .label::before{ content:''; width:24px; height:1.5px; background:currentColor; }
+  h1{ font-family:var(--f-display); font-weight:var(--display-weight); text-transform:var(--display-case); letter-spacing:var(--display-track);
+    font-size:clamp(38px, 7vw, 68px); line-height:1.02; margin:14px 0 0; padding-bottom:.08em; }
+  [data-brand="beefnbeer"] h1{ line-height:.98; font-size:clamp(42px, 8vw, 78px); }
+  h1 em{ font-style:italic; }
+  [data-brand="beefnbeer"] h1 em{ font-style:normal; color:#fdb813; }
+  .hero .where{ margin-top:14px; font-weight:600; color:var(--hero-text); font-size:17px; }
+  .hero .intro{ margin-top:14px; color:var(--hero-muted); font-size:15.5px; max-width:600px; }
+
+  /* ---------- main column ---------- */
+  main{ position:relative; margin-top:-80px; padding-bottom:70px; }
+  .card{ background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); transition:background-color .5s ease, box-shadow .5s ease; }
+  [data-brand="beefnbeer"] .card{ box-shadow:var(--shadow), inset 0 0 0 1px var(--line); }
+
+  /* branch picker */
+  .branch{ padding:22px 22px 20px; }
+  .branch-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .branch-head .label{ color:var(--accent); }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .chip{ border:none; padding:9px 16px; border-radius:999px; background:var(--card-2); color:var(--text); font-weight:600; font-size:14px;
+    box-shadow:inset 0 0 0 1.5px var(--line); transition:background .25s, color .25s, box-shadow .25s, transform .25s; }
+  .chip:hover{ transform:translateY(-1px); box-shadow:inset 0 0 0 1.5px var(--accent-2); }
+  .chip[aria-pressed="true"]{ background:var(--accent); color:var(--on-accent); box-shadow:none; }
+  .info{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; margin-top:16px; }
+  .info div{ padding:12px 14px; border-radius:14px; background:var(--card-2); }
+  .info small{ display:block; font-family:var(--f-label); font-weight:700; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .info strong, .info a{ display:block; margin-top:3px; font-weight:600; font-size:14.5px; line-height:1.4; text-decoration:none; }
+  .info a:hover{ color:var(--accent); }
+  @media (max-width:700px){ .info{ grid-template-columns:1fr; } }
+
+  /* progress */
+  .progress{ position:sticky; top:12px; z-index:20; display:flex; align-items:center; gap:16px; margin-top:16px; padding:14px 16px 14px 14px; }
+  .ring{ position:relative; width:56px; height:56px; flex:0 0 auto; }
+  .ring svg{ width:56px; height:56px; transform:rotate(-90deg); }
+  .ring circle{ fill:none; stroke-width:5; }
+  .ring .track{ stroke:var(--accent-soft); }
+  .ring .fill{ stroke:var(--accent); stroke-linecap:round; transition:stroke-dashoffset .6s cubic-bezier(.16,1,.3,1), stroke .5s ease; }
+  .ring b{ position:absolute; inset:0; display:grid; place-items:center; font-size:13.5px; font-weight:800; font-family:var(--f-body); }
+  .progress .txt{ flex:1; min-width:0; }
+  .progress .txt strong{ display:block; font-family:var(--f-display); font-weight:var(--display-weight); text-transform:var(--display-case); font-size:19px; line-height:1.15; }
+  [data-brand="beefnbeer"] .progress .txt strong{ letter-spacing:.02em; }
+  .progress .txt span{ font-size:13.5px; color:var(--muted); }
+  .reset{ border:none; background:none; color:var(--muted); font-size:13px; font-weight:600; padding:8px 10px; border-radius:10px; }
+  .reset:hover{ color:var(--accent); background:var(--accent-soft); }
+  .progress.done .txt strong{ color:var(--accent); }
+
+  /* groups + items */
+  .group{ margin-top:34px; }
+  .group h2, .docs h2{ font-family:var(--f-display); font-weight:var(--display-weight); text-transform:var(--display-case); letter-spacing:var(--display-track);
+    font-size:clamp(24px, 3.6vw, 32px); line-height:1.1; margin:0; }
+  .group .sub, .docs .sub{ color:var(--muted); font-size:14.5px; margin-top:4px; }
+  .items{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+  .item{ display:flex; gap:14px; padding:18px 18px 18px 16px; position:relative; transition:transform .3s cubic-bezier(.16,1,.3,1), background-color .5s ease, box-shadow .3s; }
+  .item:hover{ transform:translateY(-2px); }
+  .tick{ flex:0 0 auto; width:30px; height:30px; margin-top:1px; border-radius:50%; border:none; padding:0; display:grid; place-items:center;
+    background:var(--card-2); box-shadow:inset 0 0 0 2px var(--line); color:transparent; transition:background .3s, box-shadow .3s, color .3s, transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .tick svg{ width:16px; height:16px; }
+  .tick:hover{ box-shadow:inset 0 0 0 2px var(--accent-2); }
+  .tick:focus-visible, .chip:focus-visible, .switch button:focus-visible, .doc a:focus-visible, .more:focus-visible{ outline:3px solid var(--accent-2); outline-offset:3px; }
+  .item.checked .tick{ background:var(--accent); box-shadow:none; color:var(--on-accent); transform:scale(1.06); }
+  .item .body{ flex:1; min-width:0; }
+  .item .t{ font-weight:700; font-size:16.5px; line-height:1.35; cursor:pointer; transition:color .3s, opacity .3s; }
+  .item .d{ color:var(--muted); font-size:14.5px; margin-top:5px; }
+  .item.checked .t{ color:var(--muted); }
+  .item.checked{ background:var(--card-2); }
+  [data-brand="beefnbeer"] .item.checked{ box-shadow:var(--shadow), inset 0 0 0 1px rgba(253,184,19,.35); }
+  .more{ margin-top:10px; border:none; background:var(--accent-soft); color:var(--accent); font-weight:700; font-size:13.5px; padding:8px 14px; border-radius:999px; display:inline-flex; align-items:center; gap:6px; text-decoration:none; }
+  .more:hover{ background:var(--accent); color:var(--on-accent); }
+  .more svg{ width:14px; height:14px; transition:transform .3s; }
+  .more[aria-expanded="true"] svg{ transform:rotate(180deg); }
+  .bul{ list-style:none; padding:0; margin:12px 0 0; display:grid; gap:7px; }
+  .bul li{ position:relative; padding-left:22px; font-size:14.5px; }
+  .bul li::before{ content:''; position:absolute; left:4px; top:.62em; width:8px; height:8px; border-radius:50%; background:var(--accent); }
+  [data-brand="beefnbeer"] .bul li::before{ border-radius:2px; transform:rotate(45deg); }
+
+  /* documents */
+  .docs{ margin-top:44px; padding:26px 22px 22px; }
+  .seg{ display:inline-flex; gap:4px; padding:4px; border-radius:999px; background:var(--card-2); margin-top:16px; box-shadow:inset 0 0 0 1px var(--line); flex-wrap:wrap; }
+  .seg button{ border:none; background:none; color:var(--muted); font-weight:700; font-size:14px; padding:9px 16px; border-radius:999px; transition:background .25s, color .25s; }
+  .seg button[aria-pressed="true"]{ background:var(--accent); color:var(--on-accent); }
+  .doclist{ display:grid; gap:10px; margin-top:16px; }
+  .doc{ display:flex; gap:16px; align-items:center; padding:16px; border-radius:16px; background:var(--card-2); }
+  .doc .ico{ flex:0 0 auto; width:44px; height:52px; border-radius:8px; display:grid; place-items:center; background:var(--card); color:var(--accent); box-shadow:inset 0 0 0 1.5px var(--line); }
+  .doc .ico svg{ width:22px; height:22px; }
+  .doc .b{ flex:1; min-width:0; }
+  .doc .dt{ font-weight:700; font-size:15.5px; line-height:1.35; }
+  .doc .dd{ color:var(--muted); font-size:13.5px; margin-top:4px; }
+  .badge{ display:inline-block; margin-top:8px; font-family:var(--f-label); font-weight:700; font-size:11px; letter-spacing:.12em; text-transform:uppercase; padding:4px 10px; border-radius:999px; }
+  .badge.req{ background:var(--accent); color:var(--on-accent); }
+  .badge.opt{ background:transparent; color:var(--muted); box-shadow:inset 0 0 0 1.5px var(--line); }
+  .doc a.dl, .doc span.dl{ flex:0 0 auto; display:inline-flex; align-items:center; gap:8px; padding:11px 16px; border-radius:999px; font-weight:700; font-size:14px; text-decoration:none;
+    background:var(--accent); color:var(--on-accent); transition:transform .25s, filter .25s; }
+  .doc a.dl:hover{ transform:translateY(-2px); filter:brightness(1.08); }
+  .doc a.dl svg{ width:16px; height:16px; }
+  .doc span.dl{ background:transparent; color:var(--muted); box-shadow:inset 0 0 0 1.5px var(--line); }
+  @media (max-width:560px){
+    .doc{ flex-wrap:wrap; }
+    .doc a.dl, .doc span.dl{ width:100%; justify-content:center; }
+  }
+
+  /* footer */
+  .help{ margin-top:30px; padding:24px 22px; display:flex; gap:16px; align-items:center; }
+  .help .q{ flex:0 0 auto; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; background:var(--accent); color:var(--on-accent);
+    font-family:var(--f-display); font-size:24px; font-weight:var(--display-weight); }
+  .help strong{ display:block; font-family:var(--f-display); font-weight:var(--display-weight); text-transform:var(--display-case); font-size:20px; line-height:1.2; }
+  .help span{ color:var(--muted); font-size:14.5px; }
+  .foot{ text-align:center; color:var(--muted); font-size:12.5px; margin-top:28px; }
+
+  /* brand switch cross-fade for the content */
+  .fade{ animation:fadeIn .45s ease; }
+  @keyframes fadeIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-bg mt" aria-hidden="true"></div>
+  <div class="hero-bg bnb" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="logo" aria-live="polite">
+        <img src="assets/logo.svg?v=2" alt="MY THAI">
+        <span class="bnb" role="img" aria-label="Beef'n Beer">
+          <svg class="bull" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 12c0 13 8 19 18 17l2-6C15 24 8 20 4 12Z"/><path d="M60 12c0 13-8 19-18 17l-2-6c9 1 16-3 20-11Z"/><path d="M21 19h22l5 11-7 21c-2 6-16 6-18 0l-7-21 5-11Z"/><circle class="eye" cx="26" cy="31" r="2.2"/><circle class="eye" cx="38" cy="31" r="2.2"/><ellipse class="eye" cx="28.5" cy="47" rx="1.8" ry="2.4"/><ellipse class="eye" cx="35.5" cy="47" rx="1.8" ry="2.4"/></svg>
+          <span class="word">BEEF<i>’n</i>BEER</span>
+        </span>
+      </div>
+      <div class="switch" role="group" aria-label="Restaurant wählen">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" data-brand="mythai">MyThai</button>
+        <button type="button" data-brand="beefnbeer">Beef’n Beer</button>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="label">Vorbereitung Schnuppertag</p>
+      <h1>Deine Checkliste <em>vor dem Probearbeiten</em></h1>
+      <p class="where" id="where"></p>
+      <p class="intro">Diese Seite soll dir bei deinem Schnuppertag helfen. Natürlich haben wir Erwartungen an dich – aber uns ist bewusst, dass es dein Probearbeiten ist und auch mal etwas schiefgehen kann. Es ist einfach ein Tag, an dem du schaust, ob du bei uns arbeiten möchtest, und wir schauen, ob du zu uns passt. Wir bitten dich trotzdem, dir die Checkliste unten genau anzusehen und alles zu beachten, was dort aufgeführt ist.</p>
+    </div>
+    <div class="arch" aria-hidden="true"><img src="assets/photos/tisch-7.jpg" alt=""></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card branch" id="branchCard" aria-labelledby="branchLabel">
+    <div class="branch-head">
+      <p class="label" id="branchLabel">Deine Filiale</p>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="info" id="info"></div>
+  </section>
+
+  <div class="card progress" id="progress" aria-live="polite">
+    <div class="ring">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><circle class="track" cx="28" cy="28" r="23"/><circle class="fill" id="ringFill" cx="28" cy="28" r="23"/></svg>
+      <b id="pct">0%</b>
+    </div>
+    <div class="txt"><strong id="progTitle">Bereit für den Schnuppertag?</strong><span id="progCount">0 von 0 erledigt</span></div>
+    <button type="button" class="reset" id="reset">Zurücksetzen</button>
+  </div>
+
+  <div id="groups"></div>
+
+  <section class="card docs" id="docs" aria-labelledby="docsTitle"></section>
+
+  <section class="card help">
+    <span class="q" aria-hidden="true">?</span>
+    <div><strong>Fragen?</strong><span>Melde dich einfach bei deiner Ansprechperson vor Ort – sie hilft dir gern weiter.</span></div>
+  </section>
+  <p class="foot" id="foot"></p>
+</main>
+
+<script>
+(function(){
+  /* ---------------- content (from the Schnuppertag artifact) ---------------- */
+  var CHECKLISTS = {
+    mythai: [
+      { title:'Vor dem Schnuppertag', sub:'Damit du gut vorbereitet bist', items:[
+        { id:'menu', title:'Schau dir unsere Speisekarte an',
+          desc:'Bevor es bei deinem Schnuppertag losgeht, lies dich einmal in Ruhe durch unsere Speisekarte – das ist der erste Schritt auf dem Weg, ein vollwertiges Teammitglied zu werden. Du musst nichts auswendig können, ein grober Überblick reicht. Achte vor allem auf den Aufbau der Karte, insbesondere auf Gerichte, die identisch sind bis auf die Proteinwahl. Ein Beispiel wäre die 60/70/80 etc.',
+          link:{ url:'menu.html', label:'Speisekarte ansehen' } },
+        { id:'concept', title:'Das Konzept & deine Tätigkeiten kennenlernen',
+          desc:'MyThai ist eine Systemgastronomie, die mit Selbstbedienung arbeitet. Die Kunden bestellen an der Kasse und bekommen ihre Getränke beim Bestellvorgang. Essen wird an den Tisch gebracht, bei To-Go ausgerufen. In erster Linie bestehen die Aufgaben des Serviceteams aus:',
+          bullets:['Bestellungsaufnahme & Abschluss','Allgemeine Hygiene im Gastraum','Allgemeine Hygiene im Servicebereich','Auffüllarbeiten'] },
+        { id:'route', title:'Anfahrt zur Filiale klären', desc:'Adresse, Telefonnummer und Öffnungszeiten stehen oben bei deiner Filiale. Parken auf den Kundenparkplätzen ist untersagt.' }
+      ]},
+      { title:'Was du mitbringst', sub:'', items:[
+        { id:'attire', title:'Passende Kleidung & geschlossene Schuhe', desc:'Sneaker oder andere gemütliche geschlossene Schuhe. Keine Sportkleidung wie Jogginghosen, sowie ein einfaches schwarzes Shirt mit Ärmeln.' },
+        { id:'grooming', title:'Gepflegtes Erscheinungsbild', desc:'Für ihn: sauber und gepflegt, Bart ordentlich getrimmt. Für sie: lange Haare zusammengebunden, keine freizügige Kleidung, keine sehr langen Fingernägel.' }
+      ]},
+      { title:'Allgemeine Hinweise', sub:'', items:[
+        { id:'punctual', title:'10 Minuten früher da sein', desc:'' },
+        { id:'friendly', title:'Offen und freundlich sein', desc:'Viel mehr erwarten wir nicht von dir. Folge den Anweisungen deiner Kollegen, mach dir ein Bild von der Arbeit, während wir uns eins von dir verschaffen. Danach entscheidest du, ob du ein Teil des Teams werden möchtest, und wir, ob wir dich einstellen wollen.' },
+        { id:'questions', title:'Fragen stellen ist keine Sünde', desc:'Für die meisten wird das das erste Mal in der Gastronomie oder Systemgastronomie sein, und das ist uns bewusst. Fragen gestellt bekommen gehört für uns dazu, also keine Scheu!' }
+      ]}
+    ],
+    beefnbeer: [
+      { title:'Vor dem Schnuppertag', sub:'Damit du gut vorbereitet bist', items:[
+        { id:'menu', title:'Schau dir unsere Speisekarte an', desc:'Bevor es bei deinem Schnuppertag losgeht, lies dich einmal in Ruhe durch unsere Karte – das ist der erste Schritt auf dem Weg, ein vollwertiges Teammitglied zu werden. Du musst nichts auswendig können, ein grober Überblick reicht: Burger-Variationen, Beilagen und Saucen.' },
+        { id:'concept', title:'Konzept & Tätigkeiten kennenlernen',
+          desc:'Beef’n Beer ist ein Restaurant mit vollem Service. Unser Schwerpunkt ist die Amerikanisch/Italienische Küche und unser Name ist Programm. Im Service sind deine Tätigkeiten:',
+          bullets:['Servieren von Getränken & Speisen','Allgemeine Hygiene im Gastraum','Allgemeine Hygiene im Servicebereich','Auffüllarbeiten','Je nach Kompetenz Bestellungsaufnahme & Abkassieren'] },
+        { id:'route', title:'Anfahrt nach Kelkheim klären', desc:'Route zu uns vorab checken, damit du entspannt ankommst.' }
+      ]},
+      { title:'Was du mitbringst', sub:'', items:[
+        { id:'attire', title:'Passende Kleidung & geschlossene Schuhe', desc:'Sneaker oder andere gemütliche geschlossene Schuhe. Keine Sportkleidung wie Jogginghosen, sowie ein einfaches schwarzes Shirt mit Ärmeln.' },
+        { id:'grooming', title:'Gepflegtes Erscheinungsbild', desc:'Für ihn: sauber und gepflegt, Bart ordentlich getrimmt statt ungepflegt. Für sie: lange Haare zusammengebunden, keine freizügige Kleidung, keine sehr langen Fingernägel.' }
+      ]},
+      { title:'Allgemeine Hinweise', sub:'', items:[
+        { id:'punctual', title:'10 Minuten früher da sein', desc:'' },
+        { id:'friendly', title:'Offen und freundlich sein', desc:'Viel mehr erwarten wir nicht von dir. Folge den Anweisungen deiner Kollegen, mach dir ein Bild von der Arbeit, während wir uns eins von dir verschaffen. Danach entscheidest du, ob du ein Teil des Teams werden möchtest, und wir, ob wir dich einstellen wollen.' },
+        { id:'questions', title:'Fragen stellen ist keine Sünde', desc:'Das Team ist offen und hilfsbereit, stell gerne lieber eine Frage zuviel als zu wenig!' }
+      ]}
+    ]
+  };
+
+  var BRANCHES = {
+    'Hofheim':       { address:'Hauptstraße 42, 65719 Hofheim', phone:'(06192) 210 95', tel:'+49619221095', hours:'Mo.–So. 11:00–23:00' },
+    'Königstein':    { address:'Falkensteiner Str. 2, 61462 Königstein', phone:'(06174) 63 966 97', tel:'+4961746396697', hours:'Mo.–So. 11:00–22:00' },
+    'Bad Soden':     { address:'Königsteiner Str. 91, 65812 Bad Soden', phone:'(06196) 99 97 379', tel:'+4961969997379', hours:'Mo.–So. 11:00–23:00' },
+    'NWZ Frankfurt': { address:'Tituscorso 6, 60439 Frankfurt (Nordwestzentrum)', phone:'(069) 586 04 67', tel:'+496958604667', hours:'Mo.–Sa. 11:00–21:00' },
+    'Oberursel':     { address:'Feldbergstr. 1, 61440 Oberursel (MY THAI Express)', phone:'(06171) 97 18 66', tel:'+496171971866', hours:'Mo.–So. 11:00–22:00' },
+    'Kelkheim':      { address:'Bahnstraße 37, 65779 Kelkheim', phone:'(06195) 72 58 15', tel:'+496195725815', hours:'Mo.–So. 11:00–23:00' }
+  };
+
+  var DOCS = {
+    hinweis: { title:'Hinweis zur Vorlagepflicht von Ausweispapieren', desc:'Pflicht, den Personalausweis/Pass während der Beschäftigung mitzuführen – zur Kenntnisnahme und Unterschrift.', required:true, file:'assets/docs/Hinweis_Vorlagepflicht_Ausweispapiere.pdf' },
+    rv:      { title:'Antrag auf Befreiung von der Rentenversicherungspflicht', desc:'Kein Pflichtdokument – nur ausfüllen, wenn du das möchtest. Mit deiner Unterschrift zahlst du NICHT in die gesetzliche Rentenversicherung ein (du verzichtest auf den Erwerb von Pflichtbeitragszeiten). Bei Unsicherheit: einfach offen lassen, dann zahlst du normal mit ein.', required:false, file:'assets/docs/Antrag_Befreiung_Rentenversicherungspflicht.pdf' }
+  };
+  var ONBOARDING = {
+    mythai: {
+      aushilfe: [
+        { title:'Personalfragebogen (Aushilfen)', desc:'Für geringfügig Beschäftigte (Minijob). Bitte ausfüllen und zum Schnuppertag mitbringen.', required:true, file:'assets/docs/Personalfragebogen_Aushilfen_MyThai.pdf' },
+        DOCS.hinweis, DOCS.rv ],
+      teilvollzeit: [
+        { title:'Personalfragebogen (Teil-/Vollzeit)', desc:'Für Teilzeit- und Vollzeitkräfte. Bitte ausfüllen und zum Schnuppertag mitbringen.', required:true, file:'assets/docs/Personalfragebogen_TeilVollzeit_MyThai.pdf' },
+        DOCS.hinweis ]
+    },
+    beefnbeer: {
+      aushilfe: [
+        { title:'Personalfragebogen (Aushilfen)', desc:'Für geringfügig Beschäftigte (Minijob). Bitte ausfüllen und zum Schnuppertag mitbringen.', required:true, file:'assets/docs/Personalfragebogen_Aushilfen_BeefnBeer.pdf' },
+        DOCS.hinweis, DOCS.rv ],
+      teilvollzeit: [
+        // TODO: Beef'n Beer Personalfragebogen (Teil-/Vollzeit) is not available yet — add the PDF and set `file`
+        { title:'Personalfragebogen (Teil-/Vollzeit)', desc:'Für Teilzeit- und Vollzeitkräfte. Bitte ausfüllen und zum Schnuppertag mitbringen.', required:true, file:null },
+        DOCS.hinweis ]
+    }
+  };
+  var EMP = { aushilfe:'Aushilfe (Minijob)', teilvollzeit:'Teil-/Vollzeitkraft' };
+
+  /* ---------------- state (+ shareable ?brand=…&filiale=… presets) ---------------- */
+  var store = {
+    get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set:function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  };
+  var slug = function(s){ return s.toLowerCase().replace(/ö/g,'oe').replace(/ä/g,'ae').replace(/ü/g,'ue').replace(/[^a-z0-9]+/g,''); };
+  var params = new URLSearchParams(location.search);
+  var qBrand = params.get('brand'), qBranch = params.get('filiale');
+  var state = {
+    brand: (qBrand === 'beefnbeer' || qBrand === 'mythai') ? qBrand : (store.get('schnuppertag-brand') || 'mythai'),
+    branch: Object.keys(BRANCHES).find(function(b){ return slug(b) === (qBranch || '').toLowerCase(); }) || store.get('schnuppertag-branch') || 'Hofheim',
+    emp: 'aushilfe', checked:{}, open:{}
+  };
+  if (!BRANCHES[state.branch]) state.branch = 'Hofheim';
+  if (qBrand === 'beefnbeer') state.emp = 'aushilfe';
+
+  var key = function(){ return 'schnuppertag-' + state.brand + (state.brand === 'mythai' ? '-' + state.branch : ''); };
+  function load(){ try{ state.checked = JSON.parse(store.get(key()) || '{}') || {}; }catch(e){ state.checked = {}; } }
+  function save(){ store.set(key(), JSON.stringify(state.checked)); }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); };
+  var ICON = {
+    check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+    arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+    dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
+  };
+  var CIRC = 2 * Math.PI * 23;
+
+  function renderBranch(){
+    var mt = state.brand === 'mythai';
+    $('branchCard').hidden = !mt;
+    $('where').textContent = mt ? 'MyThai ' + state.branch + ' – geh die Punkte durch, bevor es losgeht.'
+                                : 'Beef’n Beer Kelkheim – geh die Punkte durch, bevor es losgeht.';
+    if (!mt) return;
+    $('chips').innerHTML = Object.keys(BRANCHES).map(function(b){
+      return '<button type="button" class="chip" data-branch="' + esc(b) + '" aria-pressed="' + (b === state.branch) + '">' + esc(b) + '</button>';
+    }).join('');
+    var b = BRANCHES[state.branch];
+    $('info').innerHTML =
+      '<div><small>Adresse</small><a href="https://www.openstreetmap.org/search?query=' + encodeURIComponent(b.address) + '" target="_blank" rel="noopener">' + esc(b.address) + '</a></div>' +
+      '<div><small>Telefon</small><a href="tel:' + b.tel + '">' + esc(b.phone) + '</a></div>' +
+      '<div><small>Öffnungszeiten</small><strong>' + esc(b.hours) + '</strong></div>';
+  }
+
+  function renderGroups(){
+    var total = 0, done = 0, html = '';
+    CHECKLISTS[state.brand].forEach(function(g){
+      html += '<section class="group"><h2>' + esc(g.title) + '</h2>' + (g.sub ? '<div class="sub">' + esc(g.sub) + '</div>' : '') + '<div class="items">';
+      g.items.forEach(function(it){
+        total++; var on = !!state.checked[it.id]; if (on) done++;
+        var open = !!state.open[it.id];
+        html += '<div class="card item' + (on ? ' checked' : '') + '" data-id="' + it.id + '">' +
+          '<button type="button" class="tick" role="checkbox" aria-checked="' + on + '" aria-labelledby="t-' + it.id + '">' + ICON.check + '</button>' +
+          '<div class="body"><div class="t" id="t-' + it.id + '">' + esc(it.title) + '</div>' +
+          (it.desc ? '<div class="d">' + esc(it.desc) + '</div>' : '') +
+          (it.link ? '<a class="more" href="' + esc(it.link.url) + '" target="_blank" rel="noopener">' + esc(it.link.label) + ' ' + ICON.arrow + '</a>' : '') +
+          (it.bullets ? '<button type="button" class="more" data-toggle="' + it.id + '" aria-expanded="' + open + '">' + (open ? 'Weniger anzeigen' : 'Die Basics anzeigen') + ' ' + ICON.chev + '</button>' +
+            (open ? '<ul class="bul">' + it.bullets.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') : '') +
+          '</div></div>';
+      });
+      html += '</div></section>';
+    });
+    $('groups').innerHTML = html;
+
+    var pct = total ? Math.round(done / total * 100) : 0;
+    $('pct').textContent = pct + '%';
+    $('progCount').textContent = done + ' von ' + total + ' erledigt';
+    $('progTitle').textContent = pct === 100 ? 'Alles erledigt – bis bald!' : 'Bereit für den Schnuppertag?';
+    $('progress').classList.toggle('done', pct === 100);
+    var f = $('ringFill');
+    f.setAttribute('stroke-dasharray', CIRC.toFixed(1));
+    f.setAttribute('stroke-dashoffset', (CIRC * (1 - pct / 100)).toFixed(1));
+  }
+
+  function renderDocs(){
+    var docs = ONBOARDING[state.brand][state.emp];
+    $('docs').innerHTML = '<h2 id="docsTitle">Unterlagen für deinen Start</h2>' +
+      '<div class="sub">Je nachdem, ob du als Aushilfe (Minijob) oder als Teil-/Vollzeitkraft startest, brauchen wir unterschiedliche Unterlagen von dir.</div>' +
+      '<div class="seg" role="group" aria-label="Beschäftigungsart wählen">' + Object.keys(EMP).map(function(k){
+        return '<button type="button" data-emp="' + k + '" aria-pressed="' + (k === state.emp) + '">' + EMP[k] + '</button>';
+      }).join('') + '</div>' +
+      '<div class="doclist">' + docs.map(function(d){
+        var name = d.file ? d.file.split('/').pop() : '';
+        return '<div class="doc"><span class="ico" aria-hidden="true">' + ICON.doc + '</span>' +
+          '<div class="b"><div class="dt">' + esc(d.title) + '</div><div class="dd">' + esc(d.desc) + '</div>' +
+          '<span class="badge ' + (d.required ? 'req' : 'opt') + '">' + (d.required ? 'Pflichtdokument' : 'Optional') + '</span></div>' +
+          (d.file ? '<a class="dl" href="' + esc(d.file) + '" download="' + esc(name) + '" target="_blank" rel="noopener">' + ICON.dl + ' Herunterladen</a>'
+                  : '<span class="dl">Bekommst du vor Ort</span>') +
+        '</div>';
+      }).join('') + '</div>';
+  }
+
+  function render(animate){
+    document.documentElement.setAttribute('data-brand', state.brand);
+    document.title = (state.brand === 'mythai' ? 'MyThai' : 'Beef’n Beer') + ' · Schnuppertag – Deine Checkliste';
+    $('foot').textContent = state.brand === 'mythai' ? 'MY THAI · my thai. my food. my way.' : 'BEEF’N BEER · Kelkheim';
+    renderBranch(); renderGroups(); renderDocs();
+    if (animate) ['groups','docs','branchCard'].forEach(function(id){ var el = $(id); el.classList.remove('fade'); void el.offsetWidth; el.classList.add('fade'); });
+  }
+
+  /* ---------------- events ---------------- */
+  document.querySelectorAll('.switch button').forEach(function(b){
+    b.addEventListener('click', function(){
+      if (b.dataset.brand === state.brand) return;
+      state.brand = b.dataset.brand; state.open = {};
+      store.set('schnuppertag-brand', state.brand);
+      load(); render(true);
+    });
+  });
+  $('chips').addEventListener('click', function(e){
+    var c = e.target.closest('.chip'); if (!c) return;
+    state.branch = c.dataset.branch; store.set('schnuppertag-branch', state.branch);
+    load(); render(false);
+  });
+  $('groups').addEventListener('click', function(e){
+    var t = e.target.closest('[data-toggle]');
+    if (t){ state.open[t.dataset.toggle] = !state.open[t.dataset.toggle]; renderGroups(); return; }
+    if (e.target.closest('a')) return;
+    var tick = e.target.closest('.tick') || (e.target.closest('.t') && e.target.closest('.item').querySelector('.tick'));
+    if (!tick) return;
+    var id = tick.closest('.item').dataset.id;
+    state.checked[id] = !state.checked[id]; save(); renderGroups();
+    var again = document.querySelector('.item[data-id="' + id + '"] .tick'); if (again) again.focus({ preventScroll:true });
+  });
+  $('docs').addEventListener('click', function(e){
+    var s = e.target.closest('[data-emp]'); if (!s) return;
+    state.emp = s.dataset.emp; renderDocs();
+  });
+  $('reset').addEventListener('click', function(){ state.checked = {}; save(); renderGroups(); });
+
+  load(); render(false);
+})();
+</script>
+</body>
+</html>
