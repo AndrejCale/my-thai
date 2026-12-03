@@ -26,20 +26,6 @@
     background:linear-gradient(90deg, rgba(58,12,36,.5) 0%, rgba(58,12,36,.18) 45%, transparent 70%);
   }
 
-  .hx .bubble{ z-index:1; animation:bubbleBreathe 10s ease-in-out infinite; }
-  @keyframes bubbleBreathe{
-    0%,100%{ transform:translateY(0) scale(.82); }
-    50%{ transform:translateY(-14px) scale(1.18); }
-  }
-  .hx .bubble.b1{ width:180px; height:180px; left:-60px; bottom:10%; }
-  .hx .bubble.b2{ width:90px; height:90px; left:44%; top:12%; animation-duration:8s; animation-delay:-3s; }
-  .hx .bubble.b3{ width:130px; height:130px; left:38%; bottom:8%; animation-duration:13s; animation-delay:-6s; }
-  @media (max-width:900px){
-    .hx .bubble.b2{ display:none; }
-    .hx .bubble.b1{ width:110px; height:110px; left:auto; bottom:auto; right:-34px; top:30%; }
-    .hx .bubble.b3{ left:-40px; bottom:auto; top:58%; }
-  }
-
   .hx-grid{
     position:relative; z-index:2; display:grid; grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr); gap:36px; align-items:center;
   }
@@ -451,7 +437,7 @@
   .cta-band .hx-cta{ justify-content:center; margin-top:32px; }
 
   @media (prefers-reduced-motion: reduce){
-    .hx-line > span, .hs-title, .gc-inner, .hx-band, .hs-track, .hd-slide.is-current img, .hd-door, .cta-band h2, .hx .bubble{ animation:none; }
+    .hx-line > span, .hs-title, .gc-inner, .hx-band, .hs-track, .hd-slide.is-current img, .hd-door, .cta-band h2{ animation:none; }
     .hx-line > span{ transform:none; transition:none; }
     .hx-line > span{ transform:none; transition:none; }
     .hx-fade, .hd, .hx-band-in{ opacity:1; transform:none; transition:none; }
@@ -500,13 +486,10 @@
   <canvas class="hx-canvas" id="hxCanvas" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
   <div class="hx-wash" aria-hidden="true"></div>
-  <span class="bubble glass b1" aria-hidden="true"></span>
-  <span class="bubble glass b2" aria-hidden="true"></span>
-  <span class="bubble glass b3" aria-hidden="true"></span>
 
   <div class="wrap hx-grid">
     <div class="hx-copy">
-      <p class="eyebrow hx-fade">6 standorte · rhein-main</p>
+      <p class="eyebrow hx-fade">original thai food · rhein-main</p>
       <h1 class="hx-title">
         <span class="hx-line"><span>my thai.</span></span>
         <span class="hx-line"><span>my food.</span></span>
@@ -515,7 +498,7 @@
       <p class="hx-sub hx-fade">Original Thai Food auf offener Flamme, im Moment für dich zubereitet. Immer frisch, nie aus der Wärmelampe.</p>
       <div class="hx-cta hx-fade">
         <a href="menu.html" class="btn btn-white">speisekarte ansehen</a>
-        <a href="#hs" class="btn btn-outline" id="hxToPlaces">unsere restaurants</a>
+        <a href="#vibe" class="btn btn-outline" id="hxToPlaces">unsere restaurants</a>
       </div>
     </div>
 
@@ -534,7 +517,7 @@
         <span><span class="gc-t">auf offener Flamme</span><br><span class="gc-s">im Moment für dich zubereitet</span></span>
       </div></div>
       <div class="gc gc-b" data-depth="-24"><div class="gc-inner glass">
-        <span class="gc-big">6</span><span class="gc-t">Standorte</span><span class="gc-s">im Rhein-Main-Gebiet</span>
+        <span class="gc-t">immer frisch</span><span class="gc-s">nie aus der Wärmelampe</span>
       </div></div>
       <div class="gc gc-c" data-depth="12"><div class="gc-inner glass">
         <span class="gc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg></span>
@@ -563,9 +546,9 @@
   <div class="hs-veil" aria-hidden="true"></div>
   <div class="hs-center glass">
     <p class="eyebrow">my places</p>
-    <h2 class="hs-title">6 Standorte.<br><em>Eine Flamme.</em></h2>
-    <p class="hs-sub">Von Königstein bis Frankfurt — jeder mit seiner eigenen Note.</p>
-    <a href="standorte.html" class="btn btn-solid">alle standorte</a>
+    <h2 class="hs-title">Eine Flamme.<br><em>Echtes Thai.</em></h2>
+    <p class="hs-sub">Frisch gewokt und mit Liebe angerichtet — komm vorbei und probier’s.</p>
+    <a href="menu.html" class="btn btn-solid">zur speisekarte</a>
   </div>
 </section>
 
@@ -678,10 +661,10 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="wrap">
     <h2>Hungrig geworden?</h2>
-    <p>Schau dir die ganze Speisekarte an oder find deinen Standort in der Nähe.</p>
+    <p>Schau dir die ganze Speisekarte an oder komm direkt bei uns vorbei.</p>
     <div class="hx-cta">
       <a href="menu.html" class="btn btn-white">speisekarte</a>
-      <a href="standorte.html" class="btn btn-outline">standorte</a>
+      <a href="standorte.html" class="btn btn-outline">restaurant finden</a>
     </div>
   </div>
 </section>
@@ -1029,7 +1012,7 @@
   /* ---------- "unsere restaurants" scrolls to the restaurant screen ---------- */
   document.getElementById('hxToPlaces').addEventListener('click', (e) => {
     e.preventDefault();
-    document.getElementById('hs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    document.getElementById('vibe').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   });
 
   /* ---------- moving restaurant screen ---------- */
