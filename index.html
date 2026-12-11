@@ -33,17 +33,17 @@
   @media (max-width:900px){ .hx-grid{ grid-template-columns:minmax(0,1fr); gap:44px; } }
 
   /* ---------- copy ---------- */
-  .hx-copy{ position:relative; z-index:6; }
+  .hx-copy{ position:relative; z-index:6; container-type:inline-size; }
   .hx .eyebrow{ color:#fff; }
   .hx .eyebrow::before{ background:#fff; }
   .hx-title{
-    font-size:clamp(40px, min(4.8vw, 9.6vh), 80px); line-height:.98; letter-spacing:-.01em; font-weight:400;
+    font-size:clamp(36px, min(4.8vw, 9.6vh, 18.4cqi), 80px); line-height:.98; letter-spacing:-.01em; font-weight:400;
     margin-top:18px; color:#fff;
   }
   @media (max-width:480px){ .hx-title{ font-size:clamp(38px,12.6vw,56px); } }
   .hx-line{ display:block; overflow:hidden; padding:0 .12em .26em 0; margin:0 -.12em -.19em 0; }
   .hx-line > span{
-    display:inline-block; transform:translateY(105%);
+    display:inline-block; white-space:nowrap; transform:translateY(105%);
     padding:0 .12em .26em 0; margin:0 -.12em -.26em 0;   /* room for the "y" tail + italic lean */
     transition:transform 1.1s cubic-bezier(.16,1,.3,1);
     background:linear-gradient(100deg, #fff 0%, #fff 35%, var(--p-100) 50%, #fff 65%, #fff 100%);
