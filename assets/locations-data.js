@@ -5,6 +5,7 @@ const LOCATIONS = [
   { name:'Königstein', full:'MY THAI Königstein', address:'Falkensteinerstr. 2', city:'61462 Königstein im Taunus',
     phone:'06174 6396697', phoneTel:'+4961746396697', hours:'Mo–So 11:00–22:00',
     maps:'https://maps.google.com/?q=Falkensteinerstr.+2,+61462+Königstein',
+    order:'express.html#koenigstein', // its own order area on the Online-bestellen page (TODO: shop link once we have it)
     img:'https://images.squarespace-cdn.com/content/v1/694ebb8378ca1f0f06950dd6/313a4eca-ecfd-46e8-940c-2d02104888d4/1.png' },
   { name:'Kelkheim', full:'MY THAI Kelkheim', address:'Bahnstraße 37', city:'65779 Kelkheim (Taunus)',
     phone:'06195 725815', phoneTel:'+496195725815', hours:'Mo–So 11:00–22:00',
@@ -18,9 +19,10 @@ const LOCATIONS = [
     phone:'069 58604667', phoneTel:'+496958604667', hours:'Mo–Sa 11:00–20:00 · So Ruhetag',
     maps:'https://maps.google.com/?q=Nordwestzentrum,+60439+Frankfurt',
     img:'https://images.squarespace-cdn.com/content/v1/694ebb8378ca1f0f06950dd6/ccbf8033-3558-442d-8c7a-79f7daeff5de/4.png' },
-  { name:'Oberursel', full:'MY THAI Express Oberursel', address:'Feldbergstr. 1 (am Bahnhof)', city:'61440 Oberursel (Taunus)',
+  { name:'Oberursel', full:'MY THAI Oberursel Express', address:'Feldbergstr. 1 (am Bahnhof)', city:'61440 Oberursel (Taunus)',
     phone:'06171 971866', phoneTel:'+4961719718 66', hours:'Mo–So 11:00–22:00',
     maps:'https://maps.google.com/?q=Feldbergstr.+1,+61440+Oberursel',
+    order:'https://mythai-1.online-karte.com/', // the shop linked from the client's new site ("order here")
     img:'' }, // the old site's 5.png is a black placeholder, not a photo — swap in a real one when available
   { name:'Bad Soden', full:'MY THAI Bad Soden', address:'Königsteinerstr. 91', city:'65812 Bad Soden am Taunus',
     phone:'06196 9997379', phoneTel:'+4961969997379', hours:'Mo–So 11:00–22:00',

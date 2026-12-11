@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Standorte — MY THAI</title>
 <meta name="description" content="6 MY THAI Standorte im Rhein-Main-Gebiet — Öffnungszeiten, Adresse, Telefon.">
-<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/style.css?v=18">
 <style>
   .loc-section{ background:linear-gradient(180deg, #ffffff 0%, var(--p-25) 100%); padding:90px 0; }
   .loc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
@@ -21,7 +22,7 @@
   .loc-photo{ aspect-ratio:4/3; overflow:hidden; margin:8px 8px 0; border-radius:calc(var(--radius) - 6px); }
   .loc-photo img, .loc-photo .photo-missing{ width:100%; height:100%; object-fit:cover; }
   .loc-body{ padding:20px 22px 22px; }
-  .loc-name{ font-size:20px; margin-bottom:10px; }
+  .loc-name{ font-size:17px; line-height:1.2; margin-bottom:10px; }
   .loc-row{ display:flex; gap:10px; font-size:13.5px; color:var(--p-800); margin-top:7px; line-height:1.5; }
   .loc-row svg{ flex:0 0 auto; color:var(--g-700); margin-top:2px; }
   .loc-actions{ display:flex; gap:10px; margin-top:18px; }
@@ -33,6 +34,12 @@
   .loc-actions a.primary{ background:var(--g-700); border-color:var(--g-700); color:#fff; }
   .loc-actions a:hover{ background:rgba(255,255,255,.8); }
   .loc-actions a.primary:hover{ background:var(--g-900); }
+  .loc-order{ display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px; padding:11px 12px; border-radius:999px;
+    font-family:var(--display); font-weight:700; font-size:13px; background:var(--p-400); color:#fff; transition:background .25s, transform .25s; }
+  .loc-order::before{ content:''; width:15px; height:15px; background:currentColor;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 7h12l-1 14H7L6 7Z'/%3E%3Cpath d='M9 7a3 3 0 0 1 6 0'/%3E%3C/svg%3E") center/contain no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 7h12l-1 14H7L6 7Z'/%3E%3Cpath d='M9 7a3 3 0 0 1 6 0'/%3E%3C/svg%3E") center/contain no-repeat; }
+  .loc-order:hover{ background:var(--p-600); transform:translateY(-1px); }
   @media (max-width:960px){ .loc-grid{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:620px){ .loc-grid{ grid-template-columns:1fr; } }
 
@@ -82,7 +89,7 @@
 </head>
 <body>
 
-<div id="curtain"><div id="curtain-fill"><img src="assets/logo.svg?v=2" alt=""></div></div>
+<div id="curtain"><div id="curtain-fill"><img src="assets/icon-white.svg?v=1" alt=""></div></div>
 <script>
 (function(){
   var dir = sessionStorage.getItem('mt_nav_dir');
@@ -99,20 +106,21 @@
 <div id="splash">
   <div id="splash-orb"></div>
   <div id="splash-ring"></div>
-  <img id="splash-logo" src="assets/logo.svg?v=2" alt="MY THAI">
+  <img id="splash-logo" src="assets/icon-white.svg?v=1" alt="MY THAI">
 </div>
 
 
 <nav class="nav">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><img src="assets/logo.svg?v=2" alt="MY THAI"></a>
+    <a href="index.html" class="nav-logo"><picture><source media="(max-width:640px)" srcset="assets/logo-stack.svg?v=1"><img src="assets/logo.svg?v=7" alt="MY THAI"></picture></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="menu.html"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v7M4 2v3a2 2 0 0 0 4 0V2M6 11v11"/><path d="M17 2c1.5 3 1.5 6-.5 8L15 11v11"/></svg></span><span class="pill-label">speisekarte</span></a></li>
       <li><a href="standorte.html" class="active"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-7.58 7-12A7 7 0 0 0 5 10c0 4.42 7 12 7 12Z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span class="pill-label">standorte</span></a></li>
-      <li><a href="express.html"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span><span class="pill-label">express</span></a></li>
+      <li><a href="express.html"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span><span class="pill-label">online bestellen</span></a></li>
       <li><a href="jobs.html"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span><span class="pill-label">jobs</span></a></li>
       <li><a href="standorte.html#kontakt"><span class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span class="pill-label">kontakt</span></a></li>
     </ul>
+    <a href="express.html" class="nav-order"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 14H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>online </span>bestellen</a>
     <button class="nav-burger" aria-label="Menü"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -181,7 +189,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a href="index.html" class="footer-logo"><img src="assets/logo.svg?v=2" alt="MY THAI"></a>
+        <a href="index.html" class="footer-logo"><picture><source media="(max-width:640px)" srcset="assets/logo-stack.svg?v=1"><img src="assets/logo.svg?v=7" alt="MY THAI"></picture></a>
         <p class="footer-tag">Original Thai Food auf offener Flamme — seit über 26 Jahren in eurer Nachbarschaft.</p>
         <div class="footer-social">
           <a href="https://www.instagram.com/mythai_de/" target="_blank" rel="noopener" aria-label="Instagram">
@@ -220,8 +228,9 @@
   </div>
 </footer>
 
-<script src="assets/locations-data.js?v=2"></script>
+<script src="assets/locations-data.js?v=4"></script>
 <script src="assets/main.js?v=8"></script>
+<script src="assets/order.js?v=2"></script>
 <script>
 (function(){
   const slug = s => s.toLowerCase().replace(/ü/g,'ue').replace(/ö/g,'oe').replace(/ä/g,'ae').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'');
@@ -243,6 +252,7 @@
           <a class="primary" href="tel:${l.phoneTel.replace(/\s+/g,'')}">anrufen</a>
           <a href="${l.maps}" target="_blank" rel="noopener">route</a>
         </div>
+        ${l.order ? `<a class="loc-order" href="express.html" data-order="fresh">online bestellen</a>` : ''}
       </div>
     </div>`).join('');
 
