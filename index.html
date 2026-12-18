@@ -473,6 +473,38 @@
     .ob-badge b{ font-size:17px; }
   }
 </style>
+<style>
+  /* ================= calmer hero (client feedback) =================
+     fewer arches, soft cross-fades instead of circle wipes, no shimmer,
+     slower colour field and rings, longer time per photo */
+  .hx-line > span{ animation:none; background:none; color:#fff; transition-duration:1.6s; }
+  .hx-line:nth-child(2) > span{ transition-delay:.2s; }
+  .hx-line:nth-child(3) > span{ transition-delay:.4s; }
+  .hx-line:nth-child(4) > span{ transition-delay:.6s; }
+  .hx-fade{ transition-duration:1.4s; transition-delay:.9s; }
+  .hx-wash{ background:linear-gradient(90deg, rgba(58,12,36,.55) 0%, rgba(58,12,36,.25) 50%, rgba(58,12,36,.08) 100%); }
+  .hx-canvas{ filter:blur(44px) saturate(1); }
+
+  /* arches: no bobbing, soft fades, a slow gentle zoom */
+  .hd-door{ animation:none !important; }
+  .hd-slide{ clip-path:none !important; opacity:0; transition:opacity 1.8s ease !important; }
+  .hd-slide.is-prev, .hd-slide.is-current{ opacity:1; }
+  .hd-slide img{ transform:scale(1.06); }
+  .hd-slide.is-current img{ animation:hpKenBurns 11s ease-out forwards !important; }
+  .hd-door.d1{ height:56%; left:2%; bottom:6%; }
+  .hd-door.d2{ height:52%; right:2%; top:8%; }
+  .hd-door.d1, .hd-door.d2{ box-shadow:0 30px 60px -30px rgba(23,5,14,.6), 0 0 0 6px rgba(255,255,255,.85); }
+  @media (max-width:480px){ .hd-door.d1{ left:-9%; height:50%; bottom:10%; } .hd-door.d2{ right:-9%; height:46%; top:6%; } }
+
+  /* quieter controls: slim bars, caption off */
+  .hp-bars{ bottom:26px; width:44%; gap:6px; }
+  .hp-bar{ height:3px; background:rgba(255,255,255,.28); box-shadow:none; }
+  .hp-caption{ display:none; }
+
+  /* rings keep turning, just slower */
+  .hx-band{ animation-duration:110s; }
+  .hx-band.inner{ animation-duration:160s; }
+</style>
 </head>
 <body>
 
@@ -534,14 +566,12 @@
     </div>
 
     <div class="hd" id="hd" aria-roledescription="Diashow" aria-label="Eindrücke aus unseren Restaurants">
-      <div class="hd-door d3" aria-hidden="true"></div>
       <div class="hd-door d1" aria-hidden="true"></div>
       <div class="hd-door d2" aria-hidden="true"></div>
       <div class="hd-door d0" id="hdMain">
         <div class="hp-bars" id="hpBars"></div>
         <div class="hp-caption glass" id="hpCaption"><span></span></div>
       </div>
-      <div class="hd-door d4" aria-hidden="true"></div>
 
     </div>
   </div>
@@ -789,7 +819,7 @@
     H = canvas.height = Math.max(60, Math.round(r.height * 1.12 * SCALE));
   }
   function frame(t){
-    const s = t / 1000;
+    const s = t / 1000 * .4;   // colour field drifts slowly on purpose (calmer hero)
     ctx.fillStyle = '#8E1851';
     ctx.fillRect(0, 0, W, H);
     const base = Math.max(W, H);
@@ -804,8 +834,8 @@
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
     });
-    pointer.x += (pointer.tx - pointer.x) * 0.04;
-    pointer.y += (pointer.ty - pointer.y) * 0.04;
+    pointer.x += (pointer.tx - pointer.x) * 0.015;
+    pointer.y += (pointer.ty - pointer.y) * 0.015;
     const px = pointer.x * W, py = pointer.y * H, pr = base * .3;
     const pg = ctx.createRadialGradient(px, py, 0, px, py, pr);
     pg.addColorStop(0, 'rgba(235,194,213,.35)');
@@ -874,7 +904,7 @@
   }
 
   // main door — with progress bars + caption
-  const DUR = 4800;
+  const DUR = 7500;
   const mainEl = document.getElementById('hdMain');
   const barsEl = document.getElementById('hpBars');
   const caption = document.getElementById('hpCaption');
@@ -932,9 +962,9 @@
   barEls.forEach((b, k) => b.addEventListener('click', () => show(k)));
 
   // side doors — staggered so something is always turning over
-  const sideDoors = ['d1','d2','d3','d4'].map((cls, n) => {
+  const sideDoors = ['d1','d2'].map((cls, n) => {
     const el = document.querySelector('.hd-door.' + cls);
-    return { els: buildDoor(el, sidePools[n]), state:{ cur:-1 }, delay: 2500 + n * 2600, every: 11000 + n * 1500 };
+    return { els: buildDoor(el, sidePools[n]), state:{ cur:-1 }, delay: 4000 + n * 5000, every: 16000 + n * 4000 };
   });
   function startSides(){
     sideDoors.forEach(d => {
