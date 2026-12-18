@@ -6,7 +6,7 @@
 <title>MY THAI — my thai. my time. my food. my way.</title>
 <meta name="description" content="Original Thai Food auf offener Flamme, frisch zubereitet. 6 Standorte im Rhein-Main-Gebiet.">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
-<link rel="stylesheet" href="assets/style.css?v=18">
+<link rel="stylesheet" href="assets/style.css?v=23">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
   /* =================== HERO — purple colour field + a cluster of photo "doors" =================== */
@@ -14,7 +14,13 @@
     position:relative; min-height:100vh; min-height:100dvh; overflow:hidden; isolation:isolate;
     background:var(--p-500); color:#fff; display:flex; align-items:center; padding:128px 0 90px;
   }
-  @media (max-width:640px){ .hx{ padding:104px 0 215px; } }
+  @media (max-width:640px){ .hx{ padding:100px 0 150px; min-height:0; } }
+  /* phones: two equal, full-width buttons instead of two odd widths */
+  @media (max-width:480px){
+    .hx-cta{ gap:10px; margin-top:28px; }
+    .hx-cta .btn{ flex:1 1 100%; justify-content:center; }
+    .hx-sub{ font-size:16px; margin-top:20px; }
+  }
 
   /* low-res canvas scaled up + blurred = cheap, buttery colour field */
   .hx-canvas{
@@ -37,10 +43,10 @@
   .hx .eyebrow{ color:#fff; }
   .hx .eyebrow::before{ background:#fff; }
   .hx-title{
-    font-size:clamp(36px, min(4.8vw, 9.6vh, 18.4cqi), 80px); line-height:.98; letter-spacing:-.01em; font-weight:400;
+    font-size:clamp(40px, min(6.6vw, 11vh, 24cqi), 104px); line-height:.94; letter-spacing:-.02em; font-weight:400;
     margin-top:18px; color:#fff;
   }
-  @media (max-width:480px){ .hx-title{ font-size:clamp(38px,12.6vw,56px); } }
+  @media (max-width:480px){ .hx-title{ font-size:clamp(44px,15vw,64px); } }
   .hx-line{ display:block; overflow:hidden; padding:0 .12em .26em 0; margin:0 -.12em -.19em 0; }
   .hx-line > span{
     display:inline-block; white-space:nowrap; transform:translateY(105%);
@@ -53,7 +59,7 @@
   }
   .hx-line:nth-child(2) > span{ transition-delay:.12s; animation-delay:-2.3s; }
   .hx-line:nth-child(3) > span{ transition-delay:.24s; animation-delay:-4.6s; }
-  .hx-line:nth-child(4) > span{ transition-delay:.36s; animation-delay:-6.9s; font-weight:700; }
+  .hx-line:nth-child(4) > span{ transition-delay:.36s; animation-delay:-6.9s; font-weight:800; }
   .hx.is-in .hx-line > span{ transform:none; }
 
   .hx-fade{ opacity:0; transform:translateY(16px); transition:opacity .9s ease .45s, transform .9s cubic-bezier(.16,1,.3,1) .45s; }
@@ -83,14 +89,17 @@
   .hd-door.d2{ height:58%; right:0; top:4%; z-index:2; }
   .hd-door.d3{ height:34%; left:9%; top:2%; z-index:1; box-shadow:0 24px 50px -20px rgba(23,5,14,.6), 0 0 0 5px rgba(255,255,255,.8); }
   .hd-door.d4{ height:30%; right:6%; bottom:0; z-index:4; box-shadow:0 24px 50px -20px rgba(23,5,14,.6), 0 0 0 5px rgba(255,255,255,.92); }
-  .hd-door{ animation:doorBob 9s ease-in-out infinite; }
-  .hd-door.d1{ animation-delay:-2s; animation-duration:11s; }
-  .hd-door.d2{ animation-delay:-5s; animation-duration:10s; }
-  .hd-door.d3{ animation-delay:-1s; animation-duration:8s; }
-  .hd-door.d4{ animation-delay:-6s; animation-duration:12s; }
+  .hd-door{ animation:doorBob 16s ease-in-out infinite; }
+  .hd-door.d1{ animation-delay:-3s; animation-duration:19s; }
+  .hd-door.d2{ animation-delay:-8s; animation-duration:17s; }
+  .hd-door.d3{ animation-delay:-2s; animation-duration:15s; }
+  .hd-door.d4{ animation-delay:-10s; animation-duration:21s; }
   .hd-door.d0{ animation:none; }
-  @keyframes doorBob{ 0%,100%{ translate:0 0; } 50%{ translate:0 -10px; } }
-  @media (max-width:480px){ .hd-door.d3{ display:none; } .hd-door.d1{ left:-7%; } .hd-door.d2{ right:-7%; } .hd-door.d4{ right:-2%; } }
+  @keyframes doorBob{ 0%,100%{ translate:0 0; } 50%{ translate:0 -7px; } }
+  /* side doors turn over slowly and softly */
+  .hd-door:not(.d0) .hd-slide{ transition-duration:2.2s; }
+  .hd-door:not(.d0) .hd-slide.is-current img{ animation-duration:14s; }
+  @media (max-width:480px){ .hd-door.d3, .hd-door.d4{ display:none; } .hd-door.d1{ left:-9%; height:56%; bottom:8%; } .hd-door.d2{ right:-9%; height:52%; } }
 
   .hd-slide{
     position:absolute; inset:0; z-index:0;
@@ -128,32 +137,6 @@
   .hp-caption.swap span{ opacity:0; transform:translateY(6px); }
 
   /* ---------- floating glass cards ---------- */
-  .gc{ position:absolute; z-index:6; transition:transform .6s cubic-bezier(.16,1,.3,1); }
-  .gc-inner{
-    border-radius:18px; padding:14px 18px; display:flex; align-items:center; gap:12px;
-    animation:bubbleFloat 7s ease-in-out infinite; white-space:nowrap;
-    background:rgba(255,255,255,.86);
-  }
-  .gc-a{ top:12%; left:-6%; }
-  .gc-b{ top:40%; right:-4%; }
-  .gc-b .gc-inner{ animation-delay:-2.5s; animation-duration:8s; flex-direction:column; align-items:flex-start; gap:2px; }
-  .gc-c{ bottom:22%; left:-2%; }
-  .gc-c .gc-inner{ animation-delay:-4.8s; animation-duration:9s; }
-  .gc-icon{
-    width:38px; height:38px; border-radius:12px; display:grid; place-items:center; flex:0 0 auto;
-    background:linear-gradient(135deg, var(--p-300), var(--p-400)); color:#fff;
-    box-shadow:0 6px 14px -6px rgba(90,16,54,.6);
-  }
-  .gc-t{ font-weight:800; font-size:14px; color:var(--p-900); line-height:1.25; }
-  .gc-s{ font-size:12px; color:var(--p-600); line-height:1.3; }
-  .gc-big{ font-family:var(--display); font-size:34px; line-height:1; color:var(--p-400); }
-  @media (max-width:900px){
-    .gc-b{ display:none; }
-    .gc-a{ left:-2%; top:4%; }
-    .gc-c{ left:auto; right:-2%; bottom:34%; }
-    .gc-inner{ padding:10px 14px; }
-  }
-  @media (max-width:480px){ .gc-c{ display:none; } }
 
   /* ---------- curved banner, off-screen in the bottom-right corner ---------- */
   .hx-band{
@@ -168,8 +151,8 @@
   /* tablets + phones: a bigger ring so the lettering stays readable and the
      arc reads as a deliberate corner badge, not a tiny leftover */
   @media (max-width:900px){ .hx-band{ --R:clamp(220px, 36vw, 320px); } }
-  @media (max-width:640px){ .hx-band{ --R:62vw; } }
-  .hx-band text{ font-family:var(--display); font-weight:700; letter-spacing:.02em; }
+  @media (max-width:640px){ .hx-band{ --R:50vw; } }
+  .hx-band text{ font-family:var(--body); font-weight:800; letter-spacing:.02em; }
   .hx-band.outer text{ font-size:40px; fill:var(--p-400); }
   .hx-band.inner text{ font-size:21px; fill:#fff; letter-spacing:.06em; }
   .hx-band-in{ opacity:0; transition:opacity 1s ease .8s; }
@@ -231,7 +214,7 @@
     background-size:250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
     animation:textFlow 8s linear infinite;
   }
-  .hs-title em{ font-style:normal; font-weight:700; }
+  .hs-title em{ font-style:italic; }
   .hs-sub{ color:var(--p-800); margin-top:16px; font-size:16px; }
   .hs-center .btn{ margin-top:26px; pointer-events:auto; }
 
@@ -271,7 +254,7 @@
   .ag-panel:not(.is-active) .ag-go{ display:none; }
   .style-copy h2{ font-size:clamp(34px,4.5vw,54px); line-height:1.03; margin-top:16px; }
   .style-copy p{ color:var(--p-800); font-size:16px; line-height:1.7; margin-top:20px; max-width:440px; }
-  .style-copy p.style-lead{ font-family:var(--display); font-style:normal; font-size:21px; line-height:1.35; color:var(--p-400); margin-top:28px; }
+  .style-copy p.style-lead{ font-family:var(--display); font-style:italic; font-size:21px; line-height:1.35; color:var(--p-400); margin-top:28px; }
   .style-cats{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; max-width:460px; }
   .style-cats a{
     padding:9px 16px; border-radius:999px; font-size:13px; font-weight:700; letter-spacing:.02em;
@@ -372,6 +355,13 @@
 
   /* door + info */
   .vx-door-wrap{ position:relative; perspective:1200px; }
+  .vx-door{ cursor:zoom-in; }
+  .vx-door:focus-visible{ outline:3px solid var(--p-200); outline-offset:6px; }
+  .vx-photos{ position:absolute; z-index:4; left:50%; bottom:64px; transform:translateX(-50%); display:inline-flex; align-items:center; gap:7px;
+    padding:9px 16px; border-radius:999px; background:rgba(255,255,255,.92); color:var(--p-700); font-size:13px; font-weight:800; white-space:nowrap;
+    box-shadow:0 10px 24px -10px rgba(23,5,14,.6); transition:transform .3s var(--ease), background .3s; pointer-events:none; }
+  .vx-photos[hidden]{ display:none; }
+  .vx-door:hover .vx-photos{ transform:translateX(-50%) translateY(-3px); background:#fff; }
   .vx-door{
     position:relative; aspect-ratio:3/4.1; overflow:hidden; border-radius:999px 999px 28px 28px; background:var(--p-700);
     box-shadow:0 50px 90px -34px rgba(23,5,14,.75), 0 0 0 8px #fff;
@@ -391,7 +381,7 @@
   .vx-sub{ color:var(--p-100); font-size:15px; margin-top:10px; }
   .vx-count{
     position:absolute; z-index:3; top:22%; left:50%; transform:translateX(-50%);
-    font-family:var(--display); font-style:normal; font-size:15px; color:#fff; padding:6px 14px; border-radius:999px;
+    font-family:var(--display); font-style:italic; font-size:15px; color:#fff; padding:6px 14px; border-radius:999px;
     background:rgba(23,5,14,.3); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
   }
   .vx-card{
@@ -447,7 +437,7 @@
   .cta-band .hx-cta{ justify-content:center; margin-top:32px; }
 
   @media (prefers-reduced-motion: reduce){
-    .hx-line > span, .hs-title, .gc-inner, .hx-band, .hs-track, .hd-slide.is-current img, .hd-door, .cta-band h2{ animation:none; }
+    .hx-line > span, .hs-title, .hx-band, .hs-track, .hd-slide.is-current img, .hd-door, .cta-band h2{ animation:none; }
     .hx-line > span{ transform:none; transition:none; }
     .hx-line > span{ transform:none; transition:none; }
     .hx-fade, .hd, .hx-band-in{ opacity:1; transform:none; transition:none; }
@@ -474,7 +464,7 @@
   .ob-badge{ position:absolute; left:-34px; bottom:56px; display:flex; flex-direction:column; align-items:center; justify-content:center;
     width:118px; height:118px; border-radius:50%; background:var(--p-400); color:#fff; font-family:var(--display); font-size:15px; line-height:1.05;
     transform:rotate(-10deg); box-shadow:0 20px 40px -18px rgba(99,17,63,.9); }
-  .ob-badge b{ font-weight:700; font-size:21px; }
+  .ob-badge b{ font-weight:600; font-size:21px; }
   @media (max-width:860px){
     .ob-section{ padding:72px 0 84px; }
     .ob-grid{ grid-template-columns:1fr; gap:48px; }
@@ -531,10 +521,10 @@
     <div class="hx-copy">
       <p class="eyebrow hx-fade">original thai food · rhein-main</p>
       <h1 class="hx-title">
-        <span class="hx-line"><span>my thai.</span></span>
+        <span class="hx-line"><span>my way.</span></span>
         <span class="hx-line"><span>my time.</span></span>
         <span class="hx-line"><span>my food.</span></span>
-        <span class="hx-line"><span>my way.</span></span>
+        <span class="hx-line"><span>my thai.</span></span>
       </h1>
       <p class="hx-sub hx-fade">Original Thai Food auf offener Flamme, im Moment für dich zubereitet. Immer frisch, nie aus der Wärmelampe.</p>
       <div class="hx-cta hx-fade">
@@ -553,17 +543,6 @@
       </div>
       <div class="hd-door d4" aria-hidden="true"></div>
 
-      <div class="gc gc-a" data-depth="18"><div class="gc-inner glass">
-        <span class="gc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 4.5 4 9a4 4 0 0 1-8 0c0-2 1-3 1-3s.5 2 2 2c0-3-1-5 1-8Z"/><path d="M12 22a7 7 0 0 0 7-7c0-2-.6-3.6-1.4-4.8"/><path d="M6.4 10.2A8 8 0 0 0 5 15a7 7 0 0 0 7 7"/></svg></span>
-        <span><span class="gc-t">auf offener Flamme</span><br><span class="gc-s">im Moment für dich zubereitet</span></span>
-      </div></div>
-      <div class="gc gc-b" data-depth="-24"><div class="gc-inner glass">
-        <span class="gc-t">immer frisch</span><span class="gc-s">nie aus der Wärmelampe</span>
-      </div></div>
-      <div class="gc gc-c" data-depth="12"><div class="gc-inner glass">
-        <span class="gc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg></span>
-        <span><span class="gc-t">seit über 26 Jahren</span><br><span class="gc-s">in eurer Nachbarschaft</span></span>
-      </div></div>
     </div>
   </div>
 
@@ -589,7 +568,6 @@
     <p class="eyebrow">my food</p>
     <h2 class="hs-title">Eine Flamme.<br><em>Echtes Thai.</em></h2>
     <p class="hs-sub">Frisch gewokt und mit Liebe angerichtet — komm vorbei und probier’s.</p>
-    <a href="menu.html" class="btn btn-solid">zur speisekarte</a>
   </div>
 </section>
 
@@ -693,7 +671,8 @@
     </div>
 
     <div class="vx-door-wrap">
-      <div class="vx-door" id="vxDoor"><span class="vx-count" id="vxCount"></span></div>
+      <div class="vx-door" id="vxDoor" role="button" tabindex="0" aria-label="Fotos ansehen"><span class="vx-count" id="vxCount"></span>
+        <span class="vx-photos" id="vxPhotos" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/></svg><b></b></span></div>
       <div class="vx-card" id="vxCard" aria-live="polite"><div class="vx-card-in" id="vxCardIn"></div></div>
     </div>
   </div>
@@ -727,9 +706,9 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="wrap">
     <h2>Hungrig geworden?</h2>
-    <p>Schau dir die ganze Speisekarte an oder komm direkt bei uns vorbei.</p>
+    <p>Bestell online oder komm direkt bei uns vorbei.</p>
     <div class="hx-cta">
-      <a href="menu.html" class="btn btn-white">speisekarte</a>
+      <a href="express.html" class="btn btn-white" data-order>online bestellen</a>
       <a href="standorte.html" class="btn btn-outline">restaurant finden</a>
     </div>
   </div>
@@ -779,9 +758,10 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="assets/locations-data.js?v=4"></script>
+<script src="assets/locations-data.js?v=6"></script>
 <script src="assets/main.js?v=8"></script>
 <script src="assets/order.js?v=2"></script>
+<script src="assets/gallery.js?v=1"></script>
 <script>
 (function(){
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -841,18 +821,11 @@
   window.addEventListener('resize', () => { resize(); if (!running) frame(4000); });
   new IntersectionObserver((es) => es.forEach(e => e.isIntersecting ? start() : stop())).observe(hero);
 
-  /* ---------- pointer: colour glow + glass-card parallax ---------- */
-  const cards = [...document.querySelectorAll('.gc')];
+  /* ---------- pointer: colour glow ---------- */
   hero.addEventListener('pointermove', (e) => {
     const r = hero.getBoundingClientRect();
     pointer.tx = (e.clientX - r.left) / r.width;
     pointer.ty = (e.clientY - r.top) / r.height;
-    if (reduce) return;
-    const mx = pointer.tx - .5, my = pointer.ty - .5;
-    cards.forEach(c => {
-      const d = +c.dataset.depth;
-      c.style.transform = `translate(${mx * d}px, ${my * d}px)`;
-    });
   });
 
   /* ---------- the doors: each arch runs its own slideshow, out of step with the others ---------- */
@@ -895,7 +868,7 @@
     void next.offsetWidth; // restart the Ken Burns zoom
     next.classList.add('is-current');
     if (prev > -1) els[prev].classList.remove('is-current');
-    setTimeout(() => els.forEach((el, k) => { if (k !== i && k !== prev) el.classList.remove('is-prev'); }), 1200);
+    setTimeout(() => els.forEach((el, k) => { if (k !== i && k !== prev) el.classList.remove('is-prev'); }), 2400);
     state.cur = i;
     return i;
   }
@@ -961,7 +934,7 @@
   // side doors — staggered so something is always turning over
   const sideDoors = ['d1','d2','d3','d4'].map((cls, n) => {
     const el = document.querySelector('.hd-door.' + cls);
-    return { els: buildDoor(el, sidePools[n]), state:{ cur:-1 }, delay: 1200 + n * 1100, every: 5600 + n * 700 };
+    return { els: buildDoor(el, sidePools[n]), state:{ cur:-1 }, delay: 2500 + n * 2600, every: 11000 + n * 1500 };
   });
   function startSides(){
     sideDoors.forEach(d => {
@@ -989,7 +962,7 @@
     const VX_DUR = 5600;
     const listEl = document.getElementById('vxList'), mapEl = document.getElementById('vxMap');
     const pinsEl = document.getElementById('vxPins'), fxEl = document.getElementById('vxFx');
-    const doorEl = document.getElementById('vxDoor'), countEl = document.getElementById('vxCount');
+    const doorEl = document.getElementById('vxDoor'), countEl = document.getElementById('vxCount'), photosEl = document.getElementById('vxPhotos');
     const cardEl = document.getElementById('vxCard'), cardIn = document.getElementById('vxCardIn');
     const tourEl = document.getElementById('vxTour'), hopEl = document.getElementById('vxHop');
     const vxEsc = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
@@ -1072,6 +1045,10 @@
       if (map && prev > -1) map.flyTo(ll[i], baseZoom + .5, { duration: reduce ? 0 : 1.6, easeLinearity:.2 });
       hop(prev > -1 ? prev : -1, i);
       countEl.textContent = `0${i + 1} / 0${locs.length}`;
+      const nPh = (l.photos || []).length;
+      photosEl.hidden = !nPh;
+      photosEl.lastElementChild.textContent = nPh > 1 ? `${nPh} Fotos ansehen` : 'Foto ansehen';
+      doorEl.setAttribute('aria-label', `${nPh > 1 ? nPh + ' Fotos' : 'Foto'} von ${l.full} ansehen`);
       cardEl.classList.add('swap');
       setTimeout(() => {
         cardIn.innerHTML = `<h3>${vxEsc(l.name)}</h3><p>${vxEsc(l.address)}<br>${vxEsc(l.city)}</p>
@@ -1085,6 +1062,14 @@
       if (!reduce && !vxPaused && vxSeen){ void items[i].offsetWidth; items[i].classList.add('run'); vxTimer = setTimeout(() => vxShow(vxCur + 1), VX_DUR); }
     }
     items.forEach((b, k) => b.addEventListener('click', () => vxShow(k, true)));
+    // click the door → popup with all photos of that restaurant
+    const openPhotos = () => {
+      const l = locs[vxCur]; if (!l || !window.mtGallery || !(l.photos || []).length) return;
+      clearTimeout(vxTimer); vxPaused = true; items.forEach(b => b.classList.remove('run'));
+      mtGallery.open(l.photos, 0, l.full);
+    };
+    doorEl.addEventListener('click', openPhotos);
+    doorEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPhotos(); } });
     pins.forEach((p, k) => p.addEventListener('click', () => vxShow(k, true)));
     vxShow(0);
     // only start the tour once the section is actually on screen (and re-measure the map then)

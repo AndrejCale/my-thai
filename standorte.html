@@ -6,7 +6,7 @@
 <title>Standorte — MY THAI</title>
 <meta name="description" content="6 MY THAI Standorte im Rhein-Main-Gebiet — Öffnungszeiten, Adresse, Telefon.">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
-<link rel="stylesheet" href="assets/style.css?v=18">
+<link rel="stylesheet" href="assets/style.css?v=23">
 <style>
   .loc-section{ background:linear-gradient(180deg, #ffffff 0%, var(--p-25) 100%); padding:90px 0; }
   .loc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
@@ -19,7 +19,13 @@
     transition:transform .35s var(--ease), box-shadow .35s var(--ease);
   }
   .loc-card:hover{ transform:translateY(-5px); box-shadow:0 34px 60px -28px rgba(99,17,63,.6); }
-  .loc-photo{ aspect-ratio:4/3; overflow:hidden; margin:8px 8px 0; border-radius:calc(var(--radius) - 6px); }
+  .loc-photo{ display:block; position:relative; aspect-ratio:4/3; overflow:hidden; margin:8px 8px 0; border-radius:calc(var(--radius) - 6px); }
+  button.loc-photo{ width:calc(100% - 16px); padding:0; border:none; background:var(--p-100); cursor:zoom-in; }
+  button.loc-photo img{ transition:transform .6s var(--ease); }
+  button.loc-photo:hover img{ transform:scale(1.05); }
+  button.loc-photo:focus-visible{ outline:3px solid var(--p-400); outline-offset:3px; }
+  .loc-photo-tag{ position:absolute; right:12px; bottom:12px; padding:7px 13px; border-radius:999px; background:rgba(255,255,255,.92);
+    color:var(--p-700); font-size:12.5px; font-weight:800; box-shadow:0 8px 20px -10px rgba(23,5,14,.6); }
   .loc-photo img, .loc-photo .photo-missing{ width:100%; height:100%; object-fit:cover; }
   .loc-body{ padding:20px 22px 22px; }
   .loc-name{ font-size:17px; line-height:1.2; margin-bottom:10px; }
@@ -35,7 +41,7 @@
   .loc-actions a:hover{ background:rgba(255,255,255,.8); }
   .loc-actions a.primary:hover{ background:var(--g-900); }
   .loc-order{ display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px; padding:11px 12px; border-radius:999px;
-    font-family:var(--display); font-weight:700; font-size:13px; background:var(--p-400); color:#fff; transition:background .25s, transform .25s; }
+    font-family:var(--body); font-weight:800; font-size:13px; background:var(--p-400); color:#fff; transition:background .25s, transform .25s; }
   .loc-order::before{ content:''; width:15px; height:15px; background:currentColor;
     -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 7h12l-1 14H7L6 7Z'/%3E%3Cpath d='M9 7a3 3 0 0 1 6 0'/%3E%3C/svg%3E") center/contain no-repeat;
     mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 7h12l-1 14H7L6 7Z'/%3E%3Cpath d='M9 7a3 3 0 0 1 6 0'/%3E%3C/svg%3E") center/contain no-repeat; }
@@ -84,6 +90,19 @@
   .cf-note{ font-size:12px; color:var(--g-700); margin-top:14px; text-align:center; display:none; }
   @media (prefers-reduced-motion: reduce){ .kontakt-copy h2{ animation:none; } }
   .cf-note.show{ display:block; }
+  .cf-trap{ position:absolute !important; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .cf-check{ display:flex !important; gap:10px; align-items:flex-start; font-size:13px !important; font-weight:500 !important;
+    letter-spacing:0 !important; text-transform:none !important; color:var(--p-800) !important; line-height:1.5; cursor:pointer; margin:4px 0 14px; }
+  .cf-check input{ width:18px !important; height:18px; flex:0 0 auto; margin:2px 0 0; padding:0 !important; accent-color:var(--p-400); }
+  .cf-check a{ text-decoration:underline; }
+  .cf-error{ margin-top:14px; padding:12px 14px; border-radius:12px; background:#fff; color:#8a1538; font-size:13.5px; line-height:1.5; }
+  .cf-error a{ text-decoration:underline; }
+  .cf-done{ display:none; text-align:center; padding:20px 4px; }
+  .cf-done h3{ font-size:28px; color:var(--p-800); }
+  .cf-done p{ margin-top:10px; color:var(--p-800); font-size:15px; line-height:1.6; }
+  .contact-form.is-sent .cf-done{ display:block; }
+  .contact-form.is-sent > :not(.cf-done){ display:none !important; }
+  .contact-form button[disabled]{ opacity:.6; cursor:wait; }
   @media (max-width:900px){ .kontakt-grid{ grid-template-columns:1fr; } .cf-row-2{ grid-template-columns:1fr; } .contact-form{ padding:28px 22px; } }
 </style>
 </head>
@@ -158,7 +177,7 @@
       </div>
     </div>
 
-    <form class="contact-form glass" id="contactForm">
+    <form class="contact-form glass" id="contactForm" novalidate>
       <div class="cf-row cf-row-2">
         <div>
           <label for="cfName">Name</label>
@@ -170,6 +189,10 @@
         </div>
       </div>
       <div class="cf-row">
+        <label for="cfPhone">Telefon (optional)</label>
+        <input id="cfPhone" name="phone" type="tel" placeholder="Für Rückfragen" autocomplete="tel">
+      </div>
+      <div class="cf-row">
         <label for="cfLocation">Standort (optional)</label>
         <select id="cfLocation" name="location">
           <option value="">Kein bestimmter Standort</option>
@@ -179,8 +202,14 @@
         <label for="cfMessage">Nachricht</label>
         <textarea id="cfMessage" name="message" placeholder="Wie können wir helfen?" required></textarea>
       </div>
+      <div class="cf-trap" aria-hidden="true"><label for="cfWebsite">Website</label><input id="cfWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <label class="cf-check"><input type="checkbox" name="consent" required> <span>Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verarbeitet werden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
       <button type="submit" class="btn btn-solid">nachricht senden</button>
-      <p class="cf-note" id="cfNote">Danke! Dein E-Mail-Programm öffnet sich gleich mit deiner Nachricht.</p>
+      <p class="cf-error" id="cfError" role="alert" hidden></p>
+      <div class="cf-done" role="status">
+        <h3>Danke dir!</h3>
+        <p>Deine Nachricht ist bei uns angekommen. Wir melden uns so schnell wie möglich.</p>
+      </div>
     </form>
   </div>
 </section>
@@ -228,9 +257,11 @@
   </div>
 </footer>
 
-<script src="assets/locations-data.js?v=4"></script>
+<script src="assets/locations-data.js?v=6"></script>
 <script src="assets/main.js?v=8"></script>
 <script src="assets/order.js?v=2"></script>
+<script src="assets/gallery.js?v=1"></script>
+<script src="assets/vendor/emailjs.min.js"></script>
 <script>
 (function(){
   const slug = s => s.toLowerCase().replace(/ü/g,'ue').replace(/ö/g,'oe').replace(/ä/g,'ae').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'');
@@ -240,9 +271,11 @@
 
   document.getElementById('locGrid').innerHTML = LOCATIONS.map(l => `
     <div class="loc-card" id="${slug(l.name)}">
-      <div class="loc-photo">${l.img
-        ? `<img loading="lazy" src="${l.img}" alt="${l.full}">`
-        : `<div class="photo-missing" aria-hidden="true"><span>${l.name.toLowerCase()}</span></div>`}</div>
+      ${l.img
+        ? `<button type="button" class="loc-photo" data-photos="${l.name}" aria-label="${l.photos.length > 1 ? l.photos.length + ' Fotos' : 'Foto'} von ${l.full} ansehen">
+             <img loading="lazy" src="${l.img}" alt="${l.full}">
+             <span class="loc-photo-tag">${l.photos.length > 1 ? l.photos.length + ' Fotos' : 'Foto ansehen'}</span></button>`
+        : `<div class="loc-photo"><div class="photo-missing" aria-hidden="true"><span>${l.name.toLowerCase()}</span></div></div>`}
       <div class="loc-body">
         <h3 class="loc-name">${l.full}</h3>
         <div class="loc-row">${pin}<span>${l.address}<br>${l.city}</span></div>
@@ -256,6 +289,13 @@
       </div>
     </div>`).join('');
 
+  // card photo → popup with all photos of that restaurant
+  document.getElementById('locGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-photos]'); if (!b || !window.mtGallery) return;
+    const l = LOCATIONS.find(x => x.name === b.dataset.photos);
+    if (l) mtGallery.open(l.photos, 0, l.full);
+  });
+
   const locSelect = document.getElementById('cfLocation');
   LOCATIONS.forEach(l => {
     const opt = document.createElement('option');
@@ -264,19 +304,57 @@
     locSelect.appendChild(opt);
   });
 
+  /* ---------- contact form → EmailJS ----------
+     IDs from emailjs.com. The receiving inbox is set in the EmailJS template ("To Email"), never here. */
+  const EJ = { publicKey:'vfP2uTmGS4Tf6qjWv', serviceId:'service_1y68sho', templateId:'template_xrwqdzg' };
+  const ejReady = !!window.emailjs && Object.values(EJ).every(v => v && !v.startsWith('YOUR_'));
+  if (ejReady) emailjs.init({ publicKey: EJ.publicKey, limitRate:{ throttle:10000 } });
+
   const form = document.getElementById('contactForm');
-  const note = document.getElementById('cfNote');
+  const errBox = document.getElementById('cfError');
+  const btn = form.querySelector('button[type=submit]');
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const showError = html => { errBox.innerHTML = html; errBox.hidden = false; };
+  const MAIL_FALLBACK = 'Du kannst uns auch direkt schreiben: <a href="mailto:info@my-thai.de">info@my-thai.de</a>';
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    const data = new FormData(form);
-    const name = (data.get('name') || '').toString();
-    const email = (data.get('email') || '').toString();
-    const location = (data.get('location') || '').toString();
-    const message = (data.get('message') || '').toString();
-    const subject = 'Kontaktanfrage von ' + name + (location ? ' — ' + location : '');
-    const body = `Name: ${name}\nE-Mail: ${email}\nStandort: ${location || '—'}\n\nNachricht:\n${message}`;
-    window.location.href = `mailto:info@my-thai.de?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    note.classList.add('show');
+    errBox.hidden = true;
+    const bad = [...form.querySelectorAll('[required]')].find(f => !f.checkValidity());
+    if (bad) {
+      bad.focus();
+      showError(bad.type === 'checkbox' ? 'Bitte bestätige kurz den Datenschutz-Hinweis.'
+        : bad.type === 'email' ? 'Bitte gib eine gültige E-Mail-Adresse ein.' : 'Bitte fülle Name, E-Mail und Nachricht aus.');
+      return;
+    }
+    const d = new FormData(form);
+    if ((d.get('website') || '').toString()) { form.classList.add('is-sent'); return; }   // spam trap
+
+    const get = k => (d.get(k) || '').toString().trim();
+    const rows = [['Name', get('name')], ['E-Mail', get('email')], ['Telefon', get('phone')],
+                  ['Standort', get('location') ? 'MY THAI ' + get('location') : ''], ['Nachricht', get('message')]].filter(r => r[1]);
+    const params = {
+      subject: 'Kontaktanfrage – ' + get('name') + (get('location') ? ' (' + get('location') + ')' : ''),
+      form_title: 'Kontaktanfrage',
+      details_html: '<table style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:15px">' + rows.map(r =>
+        '<tr><td style="padding:8px 14px 8px 0;color:#7a4a63;vertical-align:top;white-space:nowrap">' + esc(r[0]) +
+        '</td><td style="padding:8px 0;color:#260818;font-weight:600">' + esc(r[1]).replace(/\n/g, '<br>') + '</td></tr>').join('') + '</table>',
+      details_text: rows.map(r => r[0] + ': ' + r[1]).join('\n'),
+      from_name: get('name'),
+      reply_to: get('email'),
+      sent_at: new Date().toLocaleString('de-DE', { timeZone:'Europe/Berlin' }),
+      page_url: location.href.split(/[?#]/)[0]
+    };
+    if (!ejReady) { showError('Der Online-Versand ist gerade nicht verfügbar. ' + MAIL_FALLBACK); console.warn('EmailJS is not configured yet (EJ in standorte.html).'); return; }
+
+    btn.disabled = true; const label = btn.textContent; btn.textContent = 'wird gesendet …';
+    emailjs.send(EJ.serviceId, EJ.templateId, params).then(() => {
+      form.classList.add('is-sent');
+      form.reset();
+    }, err => {
+      console.error('EmailJS error', err);
+      showError('Deine Nachricht konnte leider nicht gesendet werden. ' + MAIL_FALLBACK);
+    }).finally(() => { btn.disabled = false; btn.textContent = label; });
   });
 })();
 </script>

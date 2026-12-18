@@ -9,12 +9,10 @@
 <title>Schnuppertag – Deine Checkliste</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <style>
   /* ---------- Beef'n Beer fonts (self-hosted, same files as beefnbeer.de) ---------- */
-  @font-face{ font-family:'Pilot'; src:url('assets/fonts/pilot/Pilot-Regular.otf') format('opentype'); font-weight:400; font-display:swap; }
-  @font-face{ font-family:'Pilot'; src:url('assets/fonts/pilot/Pilot-Bold.otf') format('opentype'); font-weight:700; font-display:swap; }
   @font-face{ font-family:'Anton'; src:url('assets/fonts/bnb/Anton-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
   @font-face{ font-family:'Barlow'; src:url('assets/fonts/bnb/Barlow-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
   @font-face{ font-family:'Barlow'; src:url('assets/fonts/bnb/Barlow-500.woff2') format('woff2'); font-weight:500; font-display:swap; }
@@ -33,8 +31,8 @@
     --hero:linear-gradient(130deg,#5a1036 0%,#8e1851 45%,#a21a5a 70%,#7a1549 100%);
     --hero-text:#ffffff; --hero-muted:rgba(255,255,255,.82);
     --ok:#a21a5a;
-    --f-display:'Pilot', 'Manrope', sans-serif; --f-body:'Manrope', system-ui, sans-serif; --f-label:'Pilot', 'Manrope', sans-serif;
-    --display-weight:400; --display-case:none; --display-track:-.01em;
+    --f-display:'Fraunces', Georgia, serif; --f-body:'Manrope', system-ui, sans-serif; --f-label:'Manrope', system-ui, sans-serif;
+    --display-weight:500; --display-case:none; --display-track:-.01em;
     --label-track:.16em; --radius:22px; --shadow:0 2px 6px rgba(90,16,54,.06), 0 24px 44px -26px rgba(90,16,54,.35);
   }
   [data-brand="beefnbeer"]{
@@ -118,7 +116,7 @@
   h1{ font-family:var(--f-display); font-weight:var(--display-weight); text-transform:var(--display-case); letter-spacing:var(--display-track);
     font-size:clamp(26px, 5.4vw, 54px); line-height:1.06; margin:14px 0 0; padding-bottom:.08em; overflow-wrap:break-word; }
   [data-brand="beefnbeer"] h1{ line-height:.98; font-size:clamp(42px, 8vw, 78px); }
-  h1 em{ font-style:normal; font-weight:700; }
+  h1 em{ font-style:italic; }
   [data-brand="beefnbeer"] h1 em{ font-style:normal; color:#fdb813; }
   .hero .where{ margin-top:14px; font-weight:600; color:var(--hero-text); font-size:17px; }
   .hero .intro{ margin-top:14px; color:var(--hero-muted); font-size:15.5px; max-width:600px; }

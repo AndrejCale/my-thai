@@ -6,10 +6,10 @@
 <title>Speisekarte — MY THAI</title>
 <meta name="description" content="Die komplette MY THAI Speisekarte — mit Live-Suche. Original Thai Food auf offener Flamme.">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
-<link rel="stylesheet" href="assets/style.css?v=18">
+<link rel="stylesheet" href="assets/style.css?v=23">
 <style>
   .menu-page{ background:linear-gradient(180deg, #ffffff 0%, var(--p-25) 100%); }
-  .menu-hero-sub{ font-family:var(--display); font-style:normal; color:rgba(255,255,255,.9); font-size:19px; margin-top:16px; max-width:520px; }
+  .menu-hero-sub{ font-family:var(--display); font-style:italic; color:rgba(255,255,255,.9); font-size:19px; margin-top:16px; max-width:520px; }
 
   /* ---------- hero flip word: "my" static, rest cycles ---------- */
   .page-hero h1{ display:flex; align-items:center; flex-wrap:wrap; gap:.16em; }
@@ -208,7 +208,7 @@
   .dish-media.has-photo img{ width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease); }
   .dish-card:hover .dish-media.has-photo img{ transform:scale(1.06); }
   .dish-body{ padding:16px 18px 18px; display:flex; flex-direction:column; gap:5px; flex:1; }
-  .dish-thai{ font-family:var(--display); font-style:normal; color:var(--p-200); font-size:12.5px; }
+  .dish-thai{ font-family:var(--display); font-style:italic; color:var(--p-200); font-size:12.5px; }
   .dish-name{ font-weight:700; color:#fff; font-size:15.5px; line-height:1.32; }
   .dish-desc{ font-size:12.5px; color:var(--p-100); opacity:.85; line-height:1.5; flex:1; margin-top:1px; }
   .dish-footer{
@@ -277,11 +277,6 @@
   }
   .dm-emoji{ position:relative; z-index:1; font-size:120px; line-height:1; filter:drop-shadow(0 22px 30px rgba(40,4,24,.45)); animation:dmFloat 7s ease-in-out infinite; }
   @keyframes dmFloat{ 0%,100%{ transform:translateY(0) scale(1); } 50%{ transform:translateY(-10px) scale(1.05); } }
-  .dm-bub{ position:absolute; border-radius:50%; pointer-events:none; border:1px solid rgba(255,255,255,.4);
-    background:radial-gradient(circle at 30% 25%, rgba(255,255,255,.45), rgba(255,255,255,.06) 60%); animation:dmBreathe 10s ease-in-out infinite; }
-  .dm-bub.b1{ width:46%; aspect-ratio:1; left:-10%; top:8%; }
-  .dm-bub.b2{ width:30%; aspect-ratio:1; right:-6%; bottom:10%; animation-delay:-5s; }
-  @keyframes dmBreathe{ 0%,100%{ transform:scale(.85); } 50%{ transform:scale(1.15); } }
   .dm-num{
     position:absolute; top:18px; left:18px; z-index:2; padding:7px 14px; border-radius:999px;
     font-size:12px; font-weight:800; letter-spacing:.08em; color:#fff;
@@ -291,7 +286,7 @@
   .dm-body{ position:relative; z-index:1; display:flex; flex-direction:column; gap:12px; padding:46px 40px 28px; overflow-y:auto; overflow-x:hidden; color:#fff; }
   .dm-cat{ display:flex; align-items:center; gap:10px; font-size:11px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--g-300); }
   .dm-cat::before{ content:''; width:26px; height:1.5px; background:var(--g-300); }
-  .dm-thai{ font-family:var(--display); font-style:normal; color:var(--p-200); font-size:17px; }
+  .dm-thai{ font-family:var(--display); font-style:italic; color:var(--p-200); font-size:17px; }
   .dm-name{ font-family:var(--display); font-weight:500; color:#fff; font-size:clamp(26px,3.1vw,38px); line-height:1.08; margin:0; }
   .dm-desc{ color:var(--p-100); font-size:15px; line-height:1.65; opacity:.9; margin:0; }
   .dm-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:2px; }
@@ -299,7 +294,7 @@
   .dm-tag{ display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px; font-size:12px; font-weight:700;
     background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); color:var(--p-50); }
   .dm-tag.veg{ background:var(--g-700); border-color:var(--g-300); color:var(--g-100); }
-  .dm-mark{ position:absolute; right:-8px; bottom:-40px; z-index:0; pointer-events:none; font-family:var(--display); font-style:normal;
+  .dm-mark{ position:absolute; right:-8px; bottom:-40px; z-index:0; pointer-events:none; font-family:var(--display); font-style:italic;
     font-size:210px; line-height:1; color:rgba(255,255,255,.06); }
   .dm-foot{ margin-top:auto; padding-top:18px; border-top:1px solid rgba(255,255,255,.14); display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .dm-foot .btn{ padding:12px 20px; font-size:13.5px; }
@@ -354,7 +349,7 @@
     .dm-foot-nav .dm-count{ margin:0; }
   }
   @media (prefers-reduced-motion: reduce){
-    .dm-panel::before, .dm-media img, .dm-emoji, .dm-bub{ animation:none; }
+    .dm-panel::before, .dm-media img, .dm-emoji{ animation:none; }
   }
 </style>
 </head>
@@ -524,7 +519,7 @@
   <button class="dm-nav dm-next" type="button" data-step="1" aria-label="Nächstes Gericht"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
 </div>
 
-<script src="assets/menu-data.js?v=19"></script>
+<script src="assets/menu-data.js?v=20"></script>
 <script src="assets/main.js?v=8"></script>
 <script src="assets/order.js?v=2"></script>
 <script>
@@ -557,7 +552,7 @@
   const CHIPS = [
     { key:'veg',    label:'Vegetarisch', icon:'🌿', test:(it,catId)=> it.veg },
     { key:'scharf', label:'Scharf',      icon:'🌶️', test:(it,catId)=> it.spicy > 0 },
-    { key:'huhn',   label:'Huhn & Schwein', icon:'🍗', group:'protein', test:(it,catId)=> catId==='huhn' || /chicken|pork/.test(it.desc.toLowerCase()) },
+    { key:'huhn',   label:'Huhn', icon:'🍗', group:'protein', test:(it,catId)=> catId==='huhn' || /chicken/.test(it.desc.toLowerCase()) },
     { key:'rind',   label:'Rind',        icon:'🥩', group:'protein', test:(it,catId)=> catId==='rind' || /beef/.test(it.desc.toLowerCase()) },
     { key:'ente',   label:'Ente',        icon:'🦆', group:'protein', test:(it,catId)=> catId==='ente' || /duck/.test(it.desc.toLowerCase()) },
     { key:'fisch',  label:'Fisch & Meeresfrüchte', icon:'🐟', group:'protein', test:(it,catId)=> catId==='fisch' || /prawn|shrimp|seafood|fish|salmon/.test(it.desc.toLowerCase()) },
@@ -791,7 +786,7 @@
     const { it, cat } = shown[i];
     dmMedia.innerHTML = (it.img
         ? `<img src="${esc(it.img)}" alt="${esc(it.name)}">`
-        : `<span class="dm-bub b1"></span><span class="dm-bub b2"></span><span class="dm-emoji" aria-hidden="true">${CAT_ICONS[cat.id] || '🍽️'}</span>`)
+        : `<span class="dm-emoji" aria-hidden="true">${CAT_ICONS[cat.id] || '🍽️'}</span>`)
       + (it.num ? `<span class="dm-num">Nr. ${esc(it.num)}</span>` : '');
     q('.dm-cat').textContent = cat.label;
     q('.dm-thai').textContent = it.thai;

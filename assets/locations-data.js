@@ -20,12 +20,17 @@ const LOCATIONS = [
     maps:'https://maps.google.com/?q=Nordwestzentrum,+60439+Frankfurt',
     img:'https://images.squarespace-cdn.com/content/v1/694ebb8378ca1f0f06950dd6/ccbf8033-3558-442d-8c7a-79f7daeff5de/4.png' },
   { name:'Oberursel', full:'MY THAI Oberursel Express', address:'Feldbergstr. 1 (am Bahnhof)', city:'61440 Oberursel (Taunus)',
-    phone:'06171 971866', phoneTel:'+4961719718 66', hours:'Mo–So 11:00–22:00',
+    phone:'06171 971866', phoneTel:'+496171971866', hours:'Mo–So 11:00–22:00',
     maps:'https://maps.google.com/?q=Feldbergstr.+1,+61440+Oberursel',
     order:'https://mythai-1.online-karte.com/', // the shop linked from the client's new site ("order here")
-    img:'' }, // the old site's 5.png is a black placeholder, not a photo — swap in a real one when available
+    img:'assets/photos/oberursel/aussen.jpg', // photos from the old site — replace the files in assets/photos/oberursel/ (same names) when the new shoot arrives
+    photos:['aussen','team','sitzplaetze','theke','kasse','getraenke'].map(n => `assets/photos/oberursel/${n}.jpg`) },
   { name:'Bad Soden', full:'MY THAI Bad Soden', address:'Königsteinerstr. 91', city:'65812 Bad Soden am Taunus',
     phone:'06196 9997379', phoneTel:'+4961969997379', hours:'Mo–So 11:00–22:00',
     maps:'https://maps.google.com/?q=Königsteinerstr.+91,+65812+Bad+Soden',
-    img:'' }, // the old site's 6.png is a black placeholder, not a photo — swap in a real one when available
+    img:'assets/photos/badsoden/aussen.jpg', // photos from the old site — replace the files in assets/photos/badsoden/ (same names) when the new shoot arrives
+    photos:['aussen','eingang','theke','bar','terrasse','terrasse-tische','fensterplatz','tisch-gerichte','serviert','eistee','drinks-bar'].map(n => `assets/photos/badsoden/${n}.jpg`) },
 ];
+
+// every place gets a photo list for the gallery popup (falls back to its one card photo)
+LOCATIONS.forEach(l => { if (!l.photos) l.photos = l.img ? [l.img] : []; });
